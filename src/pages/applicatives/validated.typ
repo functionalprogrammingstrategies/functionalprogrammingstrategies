@@ -1,29 +1,26 @@
 #import "../stdlib.typ": info, warning, solution
 == Validated
+<sec:applicatives:validated>
 
 
-By now we are familiar with
-the fail-fast error handling behaviour of `Either`.
-Furthermore, because `Either` is a monad,
-we know that the semantics of `product`
-are the same as those for `flatMap`.
-In fact, it is impossible for us
-to design a monadic data type
-that implements error accumulating semantics
-without breaking the consistency
-of these two methods.
+We opened this chapter with form validation,
+where we want to report _all_ the errors to the user.
+`Either` doesn't help us here.
+It is fail-fast:
+as soon as we encounter one `Left` we stop,
+and that is true of its `Semigroupal` as well as its `flatMap`.
+(We'll see why in @sec:monads:semigroupal.)
 
 Fortunately, Cats provides
 a data type called `Validated`
 that has an instance of `Semigroupal`
-but _no_ instance of `Monad`.
+but no `flatMap`.
 The implementation of `product`
 is therefore free to accumulate errors:
 
 ```scala mdoc:silent
 import cats.Semigroupal
 import cats.data.Validated
-import cats.instances.list._ // for Monoid
 
 type AllErrorsOr[A] = Validated[List[String], A]
 ```
@@ -62,7 +59,6 @@ which widen the return type to `Validated`:
 
 ```scala mdoc:invisible:reset-object
 import cats.data.Validated
-import cats.instances.list._ // for Monoid
 
 type AllErrorsOr[A] = Validated[List[String], A]
 ```
@@ -71,12 +67,12 @@ val v = Validated.valid[List[String], Int](123)
 val i = Validated.invalid[List[String], Int](List("Badness"))
 ```
 
-As a third option we can import
+As a third option we can use
 the `valid` and `invalid` extension methods
-from `cats.syntax.validated`:
+from Cats' syntax:
 
 ```scala mdoc:silent
-import cats.syntax.validated._ // for valid and invalid
+import cats.syntax.all.*
 ```
 
 ```scala mdoc
@@ -84,15 +80,10 @@ import cats.syntax.validated._ // for valid and invalid
 List("Badness").invalid[Int]
 ```
 
-As a fourth option we can use `pure` and `raiseError`
-from [`cats.syntax.applicative`][cats.syntax.applicative]
-and [`cats.syntax.applicativeError`][cats.syntax.applicativeError]
-respectively:
+As a fourth option we can use `pure` and `raiseError`,
+which also come from Cats' syntax:
 
 ```scala mdoc:silent
-import cats.syntax.applicative._      // for pure
-import cats.syntax.applicativeError._ // for raiseError
-
 type ErrorsOr[A] = Validated[List[String], A]
 ```
 
@@ -134,41 +125,26 @@ number of parameters for `Semigroupal`:
 ```scala mdoc:invisible:reset-object
 import cats.data.Validated
 import cats.Semigroupal
-import cats.syntax.validated._
+import cats.syntax.all.*
 ```
 ```scala mdoc:silent
 type AllErrorsOr[A] = Validated[String, A]
 ```
 
 `Validated` accumulates errors using a `Semigroup`,
-so we need one of those in scope to summon the `Semigroupal`.
-If no `Semigroup` is visible at the call site,
-we get an annoyingly unhelpful compilation error:
+so there must be a `Semigroup` for the error type
+to summon the `Semigroupal`.
+Cats provides one for `String`, so this works:
 
 ```scala mdoc
 Semigroupal[AllErrorsOr]
 ```
 
-Once we import a `Semigroup` for the error type,
-everything works as expected:
-
-```scala mdoc:silent
-import cats.instances.string._ // for Semigroup
-```
-
-```scala mdoc
-Semigroupal[AllErrorsOr]
-```
-
-As long as the compiler has all the implicits in scope
-to summon a `Semigroupal` of the correct type,
+As long as the compiler can find
+a `Semigroupal` of the correct type,
 we can use apply syntax
 or any of the other `Semigroupal` methods
 to accumulate errors as we like:
-
-```scala mdoc:silent
-import cats.syntax.apply._ // for tupled
-```
 
 ```scala mdoc
 (
@@ -180,10 +156,6 @@ import cats.syntax.apply._ // for tupled
 As you can see, `String` isn't an ideal type
 for accumulating errors.
 We commonly use `Lists` or `Vectors` instead:
-
-```scala mdoc:silent
-import cats.instances.vector._ // for Semigroupal
-```
 
 ```scala mdoc
 (
@@ -213,7 +185,7 @@ import cats.data.NonEmptyVector
 
 `Validated` comes with a suite of methods
 that closely resemble those available for `Either`,
-including the methods from [`cats.syntax.either`][cats.syntax.either].
+including the syntax Cats provides for `Either`.
 We can use `map`, `leftMap`, and `bimap`
 to transform the values inside
 the valid and invalid sides:
@@ -228,13 +200,13 @@ the valid and invalid sides:
 "?".invalid[Int].bimap(_ + "!", _ * 100)
 ```
 
-We can't `flatMap` because `Validated` isn't a monad.
+`Validated` doesn't have a `flatMap` method.
 However, Cats does provide a stand-in for `flatMap` called `andThen`.
 The type signature of `andThen` is
 identical to that of `flatMap`,
 but it has a different name
-because it is not a lawful implementation
-with respect to the monad laws:
+because it doesn't obey the laws that `flatMap` must satisfy,
+which we'll see in @sec:monads.
 
 ```scala mdoc
 32.valid.andThen { a =>
@@ -247,12 +219,9 @@ with respect to the monad laws:
 If we want to do more than just `flatMap`,
 we can convert back and forth
 between `Validated` and `Either`
-using the `toEither` and `toValidated` methods.
-Note that `toValidated` comes from [`cats.syntax.either`]:
+using the `toEither` and `toValidated` methods:
 
 ```scala mdoc
-import cats.syntax.either._ // for toValidated
-
 "Badness".invalid[Int]
 "Badness".invalid[Int].toEither
 "Badness".invalid[Int].toEither.toValidated
@@ -352,7 +321,7 @@ def getValue(name: String)(data: FormData): FailFast[String] =
 We can create and use an instance of `getValue` as follows:
 
 ```scala mdoc
-val getName = getValue("name") _
+val getName = getValue("name")
 
 getName(Map("name" -> "Dade Murphy"))
 ```
@@ -377,8 +346,6 @@ and we use `leftMap` to
 turn it into an error message:
 
 ```scala mdoc:silent
-import cats.syntax.either._ // for catchOnly
-
 type NumFmtExn = NumberFormatException
 
 def parseInt(name: String)(data: String): FailFast[Int] =
@@ -474,9 +441,6 @@ We can do this by switching from `Either` to `Validated`
 and using apply syntax:
 
 ```scala mdoc:silent
-import cats.instances.list._ // for Semigroupal
-import cats.syntax.apply._   // for mapN
-
 def readUser(data: FormData): FailSlow[User] =
   (
     readName(data).toValidated,

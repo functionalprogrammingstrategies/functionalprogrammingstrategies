@@ -86,7 +86,8 @@ So why bother with `Semigroupal` at all?
 The answer is that we can create useful data types that
 have instances of `Semigroupal` (and `Applicative`) but not `Monad`.
 This frees us to implement `product` in different ways,
-such as accumulating errors rather than failing fast.
+such as accumulating errors rather than failing fast,
+as `Validated` does (@sec:applicatives:validated).
 In the next section we'll see how the `Parallel` type class
 gives us access to these alternative implementations.
 

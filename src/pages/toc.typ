@@ -74,7 +74,7 @@
 // Applicative
 #include  "applicatives/index.typ"
 #include  "applicatives/semigroupal.typ"
-// "applicatives/validated.typ"                // DECISION: needed for error accumulation?
+#include  "applicatives/validated.typ"
 #include  "applicatives/applicative.typ"
 #include  "applicatives/json.typ"                // TODO: case study, JSON decoding with simdjson-java (products)
 #include  "applicatives/conclusions.typ"

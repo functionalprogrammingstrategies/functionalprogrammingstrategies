@@ -23,7 +23,7 @@ This package provides instances of various type classes
 that produce useful semantics.
 Another example from `cats.data` is
 the `Validated` type
-we will encounter in @sec:applicatives.
+we saw in @sec:applicatives:validated.
 ]
 
 

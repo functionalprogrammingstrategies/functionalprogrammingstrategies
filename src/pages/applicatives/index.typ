@@ -54,6 +54,10 @@ that capture this pattern:
     It provides a way of applying functions to parameters within a context,
     and a method, `pure`, that puts a value into a context.
 
+We'll also meet `Validated`,
+a data type that uses `Semigroupal` to accumulate errors,
+which is exactly what we need for form validation.
+
 In @sec:monads we'll meet monads,
 which handle the case where values are _not_ independent,
 and each step of a computation depends on the result of the previous one.
