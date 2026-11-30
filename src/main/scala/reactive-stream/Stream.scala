@@ -173,7 +173,7 @@ object Stream:
                 c.count = 0
                 Emit.End
         case Compiled.FromIterator(it) =>
-          if it.hasNext then Emit.Value(it.next)
+          if it.hasNext then Emit.Value(it.next())
           else Emit.End
         case c @ Compiled.FromSeq(seq, idx) =>
           if idx == seq.size then Emit.End
