@@ -65,8 +65,6 @@ val monadError = MonadError[ErrorOr, String]
 
 In reality, `MonadError` extends another type class
 called `ApplicativeError`.
-However, we won't encounter `Applicatives`
-until @sec:applicatives.
 The semantics are the same for each type class
 so we can ignore this detail for now.
 ]

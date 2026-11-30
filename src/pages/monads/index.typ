@@ -15,6 +15,9 @@ However, despite the ubiquity of the concept,
 the Scala standard library lacks
 a concrete type to encompass "things that can be `flatMapped`".
 
+In @sec:applicatives we combined independent values in a context.
+Monads go further:
+they let each step of a computation depend on the result of the previous one.
 In this chapter we will take a deep dive into monads.
 We will start by motivating them with a few examples.
 We'll proceed to their formal definition,

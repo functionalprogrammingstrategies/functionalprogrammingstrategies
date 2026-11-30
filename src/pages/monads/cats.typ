@@ -16,7 +16,7 @@ and `Applicative`, which provides `pure`.
 `Applicative` also extends `Functor`,
 which gives every `Monad` a `map` method
 as we saw in the exercise above.
-We'll discuss `Applicatives` in @sec:applicatives.
+We discussed `Applicative` in @sec:applicatives.
 
 Here are some examples using `pure` and `flatMap`, and `map` directly:
 

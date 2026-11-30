@@ -1,8 +1,9 @@
 #import "../stdlib.typ": info, warning, exercise, solution
 == Parallel
+<sec:monads:parallel>
 
 
-In @sec:applicatives we saw that
+In the previous section we saw that
 when we call `product` on a type that
 has a `Monad` instance
 we get sequential semantics.

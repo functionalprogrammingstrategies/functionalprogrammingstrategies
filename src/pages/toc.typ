@@ -74,7 +74,6 @@
 // Applicative
 #include  "applicatives/index.typ"
 #include  "applicatives/semigroupal.typ"
-#include  "applicatives/examples.typ"
 // "applicatives/validated.typ"                // DECISION: needed for error accumulation?
 #include  "applicatives/applicative.typ"
 #include  "applicatives/json.typ"                // TODO: case study, JSON decoding with simdjson-java (products)
@@ -85,7 +84,9 @@
 #include  "monads/id.typ"
 #include  "monads/either.typ"
 #include  "monads/monad-error.typ"               // DECISION: absorb case-studies/error-handling/index.typ, or cut it
+#include  "monads/semigroupal.typ"
 #include  "monads/parallel.typ"
+#include  "monads/hierarchy.typ"
 #include  "monads/eval.typ"                      // TODO: Eval is a trampoline
 #include  "monads/writer.typ"
 #include  "monads/reader.typ"

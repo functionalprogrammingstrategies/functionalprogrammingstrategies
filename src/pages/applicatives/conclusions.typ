@@ -1,20 +1,21 @@
 #import "../stdlib.typ": info, warning, solution, narrative-cite
-== Summary
+== Conclusions
 
 
-While monads and functors are the most widely used
-sequencing data types we've covered in this book,
-semigroupals and applicatives are the most general.
+In this chapter we looked at semigroupals and applicatives,
+which let us combine independent values in a context.
 These type classes provide a generic mechanism
 to combine values and apply functions within a context,
-from which we can fashion monads and a variety of other combinators.
+from which we can fashion a variety of other combinators.
 
 `Semigroupal` and `Applicative` are
 most commonly used as a means of
 combining independent values such as
 the results of validation rules.
-Cats provides the `Parallel` type class
-to allow to easily switch between a monad and
+In @sec:monads we'll look at monads,
+which handle dependent computations,
+and see the `Parallel` type class,
+which allows us to switch between a monad and
 an alternative applicative (or semigroupal) semantics.
 
 Applicative and semigroupal are both introduced in

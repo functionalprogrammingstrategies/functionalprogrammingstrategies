@@ -1,11 +1,13 @@
 #import "../stdlib.typ": info, warning, exercise, solution
-== Semigroupal Applied to Different Types
+== Monads and Semigroupal
+<sec:monads:semigroupal>
 
 
-`Semigroupal` doesn't always provide the behaviour we expect,
+In @sec:applicatives we saw the behaviour of the `Semigroupal` for `Option`.
+Now that we know about monads,
+let's look at some examples for other types.
+We'll see that `Semigroupal` doesn't always provide the behaviour we expect,
 particularly for types that also have instances of `Monad`.
-We have seen the behaviour of the `Semigroupal` for `Option`.
-Let's look at some examples for other types.
 
 
 === Semigroupal Applied to List
@@ -29,8 +31,9 @@ but let's first look at `Either`.
 
 === Semigroupal Applied to Either
 
-We opened this chapter with a discussion of
-fail-fast versus accumulating error-handling.
+When we introduced `Semigroupal` in @sec:applicatives
+we discussed validating forms,
+where we want to report all the errors rather than stopping at the first.
 We might expect `product` applied to `Either`
 to accumulate errors instead of fail fast.
 Again, perhaps surprisingly,
@@ -82,9 +85,10 @@ as we showed above.
 So why bother with `Semigroupal` at all?
 The answer is that we can create useful data types that
 have instances of `Semigroupal` (and `Applicative`) but not `Monad`.
-This frees us to implement `product` in different ways.
-We'll examine this further in a moment
-when we look at an alternative data type for error handling.
+This frees us to implement `product` in different ways,
+such as accumulating errors rather than failing fast.
+In the next section we'll see how the `Parallel` type class
+gives us access to these alternative implementations.
 
 
 #exercise[The Product of Lists]

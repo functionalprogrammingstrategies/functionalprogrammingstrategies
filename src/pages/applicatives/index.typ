@@ -2,86 +2,66 @@
 #chapter[Semigroupal and Applicative] <sec:applicatives>
 
 
-In previous chapters we saw
-how functors and monads let us
-sequence operations using `map` and `flatMap`.
-While functors and monads are
-both immensely useful abstractions,
-there are certain types of program flow
-that they cannot represent.
+In @sec:functors we saw how functors let us
+transform a value in a context using `map`.
+However, `map` only works with one value at a time.
+Often we have several values, each in its own context,
+that we want to combine.
 
-One such example is form validation.
-When we validate a form we want to
-return _all_ the errors to the user,
-not stop on the first error we encounter.
-If we model this with a monad like `Either`,
-we fail fast and lose errors.
-For example, consider `parseInt` below
-that represents errors with `Either`.
-
-```scala mdoc:silent
-import cats.syntax.all.*
-
-def parseInt(str: String): Either[String, Int] =
-  Either.catchOnly[NumberFormatException](str.toInt).
-    leftMap(_ => s"Couldn't read $str")
-```
-
-Uses of `parseInt` fail on the first call
-and don't go any further.
+For example, suppose we have two optional values
+and we want to add them together.
+`map` alone isn't enough.
+If we try, we end up with one context nested inside another.
 
 ```scala mdoc
-for {
-  a <- parseInt("a")
-  b <- parseInt("b")
-  c <- parseInt("c")
-} yield (a + b + c)
+val a: Option[Int] = Some(1)
+val b: Option[Int] = Some(2)
+
+a.map(x => b.map(y => x + y))
 ```
 
-Another example is the concurrent evaluation of `Futures`.
-If we have several long-running independent tasks,
-it makes sense to execute them concurrently.
-However, monadic comprehension
-only allows us to run them in sequence.
-`map` and `flatMap` aren't quite capable
-of capturing what we want because
-they make the assumption that each computation
-is _dependent_ on the previous one:
+What we want is an `Option[Int]` that contains the sum
+if both values are present, and is `None` otherwise.
 
-```scala
-// context2 is dependent on value1:
-context1.flatMap(value1 => context2)
-```
+Notice that `a` and `b` are _independent_:
+neither depends on the other.
+This turns out to be an important property.
+Consider some more examples:
 
-The calls to `parseInt` and `Future.apply` above
-are _independent_ of one another,
-but `map` and `flatMap` can't exploit this.
-We need a weaker construct---one
-that doesn't guarantee sequencing---to
-achieve the result we want.
-In this chapter we will look at three type classes
-that support this pattern:
+- When we validate a form,
+  each field can usually be checked independently of the others.
+  Because the checks are independent we can run all of them,
+  and report _all_ the errors to the user
+  rather than stopping at the first.
+
+- If we have several long-running tasks, such as `Futures`,
+  that don't depend on one another,
+  it makes sense to run them concurrently.
+
+In both cases we want to combine several values in a context,
+and in both cases independence gives us freedom in how we do it.
+In this chapter we will look at two type classes
+that capture this pattern:
 
   - `Semigroupal` encompasses
     the notion of composing pairs of contexts.
     Cats provides syntax
     that makes use of `Semigroupal` and `Functor`
-    to allow users to sequence functions with multiple arguments.
-    
-  - `Parallel` converts
-    types with a `Monad` instance
-    to a related type with a `Semigroupal` instance.
+    to allow users to apply functions with multiple arguments
+    to values in contexts.
 
   - `Applicative` extends `Semigroupal` and `Functor`.
-    It provides a way of applying functions to parameters within a context.
-    `Applicative` is the source of the `pure` method
-    we introduced in @sec:monads.
+    It provides a way of applying functions to parameters within a context,
+    and a method, `pure`, that puts a value into a context.
+
+In @sec:monads we'll meet monads,
+which handle the case where values are _not_ independent,
+and each step of a computation depends on the result of the previous one.
+That extra power comes at a cost:
+as we'll see, with monads we lose the freedom that independence gives us.
 
 Applicatives are often formulated in terms of function application,
 instead of the semigroupal formulation that is emphasised in Cats.
 This alternative formulation provides a link to much of the published research,
 and to other languages such as Haskell.
-We'll take a look at different formulations of Applicative,
-as well as the relationships between
-`Semigroupal`, `Functor`, `Applicative`, and `Monad`,
-towards the end of the chapter.
+We'll take a look at this formulation towards the end of the chapter.
