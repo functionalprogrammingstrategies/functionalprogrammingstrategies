@@ -1,2 +1,2 @@
-addSbtPlugin("org.scalameta" % "sbt-mdoc" % "2.8.2")
-addSbtPlugin("org.scalameta" % "sbt-scalafmt" % "2.5.6")
+addSbtPlugin("org.scalameta" % "sbt-mdoc" % "2.10.0")
+addSbtPlugin("org.scalameta" % "sbt-scalafmt" % "2.6.2")
