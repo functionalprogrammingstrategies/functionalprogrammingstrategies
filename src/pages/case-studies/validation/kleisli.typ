@@ -1,4 +1,4 @@
-#import "../../stdlib.typ": info, warning, solution
+#import "../../stdlib.typ": info, warning, solution, href
 == Kleislis
 
 
@@ -54,7 +54,7 @@ but is composing function `A => F[B]` instead of `A => B`.
 The abstract concept of composing functions
 of type `A => F[B]` has a name: a _Kleisli_.
 
-Cats contains a data type [`cats.data.Kleisli`][cats.data.Kleisli]
+Cats contains a data type #href("http://typelevel.org/cats/api/cats/data/Kleisli.html")[`cats.data.Kleisli`]
 that wraps a function just as `Check` does.
 `Kleisli` has all the methods of `Check` plus some additional ones.
 If `Kleisli` seems familiar to you, then congratulations.

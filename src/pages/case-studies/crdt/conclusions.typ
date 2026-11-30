@@ -1,4 +1,4 @@
-#import "../../stdlib.typ": info, warning, solution
+#import "../../stdlib.typ": info, warning, solution, href
 == Conclusions
 
 
@@ -14,7 +14,7 @@ not on exploring CRDTs.
 There are many other CRDTs,
 some of which operate in a similar manner to the GCounter,
 and some of which have very different implementations.
-A [fairly recent survey][link-crdt-survey]
+A #href("https://hal.inria.fr/inria-00609399v2/document")[fairly recent survey]
 gives a good overview of many of the basic CRDTs.
 However this is an active area of research
 and we encourage you to read the recent publications in the field

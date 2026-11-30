@@ -1,4 +1,4 @@
-#import "../../stdlib.typ": info, warning, solution
+#import "../../stdlib.typ": info, warning, solution, href
 == Transforming Data
 
 
@@ -443,7 +443,7 @@ object Predicate {
 ```
 
 Here is a complete implementation of `Check`.
-Due to [a type inference bug][link-si-6680]
+Due to #href("https://issues.scala-lang.org/browse/SI-6680")[a type inference bug]
 in Scala's pattern matching,
 we've switched to implementing `apply`
 using inheritance:

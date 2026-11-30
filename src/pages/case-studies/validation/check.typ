@@ -1,4 +1,4 @@
-#import "../../stdlib.typ": info, warning, solution
+#import "../../stdlib.typ": info, warning, solution, href
 == The Check Datatype
 
 
@@ -37,7 +37,7 @@ trait Check[E, A] {
 }
 ```
 
-As we said in [Essential Scala][link-essential-scala],
+As we said in #href("http://underscore.io/books/essential-scala")[Essential Scala],
 there are two functional programming patterns
 that we should consider when defining a trait:
 

@@ -25,8 +25,7 @@ These ideas are classics in programming language theory.
 These ideas are expanded on in #narrative-cite(<danvy01:defunctionalization>).
 #narrative-cite(<gibbons22:cps>) is a very readable and elegant paper that highlights the importance of associativity in these transformations.
 
-// TODO: add to scala-with-cats.bib and cite, per the outline's bibliography:
-// - Curien and Herbelin, "The Duality of Computation" (ICFP 2000)
-// - Wadler, "Call-by-Value is Dual to Call-by-Name" (ICFP 2003)
-// - Appel, "Compiling with Continuations" (Cambridge University Press, 1992)
-// - Meijer, "Your Mouse is a Database" (2012)
+The connection between continuations and duality goes much deeper than we have been able to show here.
+#narrative-cite(<curien00:duality>) and #narrative-cite(<wadler03:dual>) show that call-by-value and call-by-name evaluation are dual to one another, a duality that only becomes visible once continuations are made explicit.
+#narrative-cite(<appel92:cwc>) describes how to build a compiler around continuation-passing style.
+Finally, #narrative-cite(<meijer12:mouse>) explores the duality between producers and consumers, in the form of pull-based and push-based collections, which we'll meet again in the streaming case study.

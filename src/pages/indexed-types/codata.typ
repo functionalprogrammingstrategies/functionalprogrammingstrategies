@@ -1,4 +1,4 @@
-#import "../stdlib.typ": info, warning, solution
+#import "../stdlib.typ": info, warning, solution, href
 == Type Equalities as Evidence
 <sec:indexed-types:codata>
 
@@ -76,7 +76,7 @@ Incorrect uses fail to compile.
 SimpleSwitch.on.on
 ```
 
-The constraint is made of two parts: using clauses, which we learned about in @sec:type-classes, and the [`A =:= B`][scala.=:=] construction, which is new. `=:=` represents a type equality. If a given instance `A =:= B` exists, then the type `A` is equal to the type `B`. (Note we can write this with the more familiar prefix notation `=:=[A, B]` if we prefer.) We never create these instances ourselves; instead the compiler creates them for us. In the method `on` we are asking the compiler to construct an instance `A =:= Off`, which can only be done if `A` _is_ `Off`. This in turn means we can only call the method when the `Switch` is `Off`. This is the core idea of indexed codata: we raise states into types, and restrict method calls to a subset of states.
+The constraint is made of two parts: using clauses, which we learned about in @sec:type-classes, and the #href("https://www.scala-lang.org/api/current/scala/=:=.html")[`A =:= B`] construction, which is new. `=:=` represents a type equality. If a given instance `A =:= B` exists, then the type `A` is equal to the type `B`. (Note we can write this with the more familiar prefix notation `=:=[A, B]` if we prefer.) We never create these instances ourselves; instead the compiler creates them for us. In the method `on` we are asking the compiler to construct an instance `A =:= Off`, which can only be done if `A` _is_ `Off`. This in turn means we can only call the method when the `Switch` is `Off`. This is the core idea of indexed codata: we raise states into types, and restrict method calls to a subset of states.
 
 This is a different use of contextual abstraction to type classes. 
 Type classes associate operations with types.
@@ -154,7 +154,7 @@ An API protocol defines the order in which methods must be called. The protocol 
 
 Indexed codata allows us to enforce API protocols at compile-time. Often these protocols are finite-state machines. We can represent these protocols with a single type parameter that represents the state, as we did with `Switch`. We can also use multiple type parameters if that makes for a more convenient representation. 
 
-Let's see an example using multiple type parameters. We're going to build an API that represents a very limited subset of [HTML][html], the language the defines web pages. An example of HTML is below.
+Let's see an example using multiple type parameters. We're going to build an API that represents a very limited subset of #href("https://html.spec.whatwg.org/multipage/")[HTML], the language the defines web pages. An example of HTML is below.
 
 ```html
 <!DOCTYPE html>
@@ -377,8 +377,6 @@ Html.empty
 ```
 ]
 
-[html]: https://html.spec.whatwg.org/multipage/
-
 [^valid-html]: The HTML specification allows for very lenient parsing of HTML. For example, if we don't define the `head` tag it will usually be inferred. However we aren't going to allow that kind of leniency in our API.
 
 
@@ -387,8 +385,8 @@ Html.empty
 
 Indexed data is all about equality constraints: proofs that some type parameter is equal to some type.
 However we can go beyond equality constraints with contextual abstraction.
-We can use [`<:<`][scala.<:<] for evidence of a subtyping relationship, 
-and [`NotGiven`][scala.NotGiven] for evidence that no given instance exists (with which we can test that types are not equal, for example).
+We can use #href("https://www.scala-lang.org/api/current/scala/<:<.html")[`<:<`] for evidence of a subtyping relationship, 
+and #href("https://www.scala-lang.org/api/current/scala/util/NotGiven.html")[`NotGiven`] for evidence that no given instance exists (with which we can test that types are not equal, for example).
 Beyond that, we can view any given instance as evidence.
 
 Let's return to our example of length, force, and torque to see how this is useful.

@@ -1,8 +1,8 @@
-#import "../stdlib.typ": info, warning, solution, styled-table
+#import "../stdlib.typ": info, warning, solution, styled-table, href
 == Compilers and Virtual Machines
 
 
-We've reified continuations and seen they contain a stack structure: each continuation contains a references to the next continuation, and continuations are constructed in a last-in first-out order. We'll now, once again, reify this structure. This time we'll create an explicit stack, giving rise to a stack-based *virtual machine* to run our code. We'll also introduce a compiler, transforming our code into a sequence of operations that run on this virtual machine. We'll then look at optimizing our virtual machine. As this code involves benchmarking, there is an [accompanying repository][stack-machine] that contains benchmarks you can run on your own computer.
+We've reified continuations and seen they contain a stack structure: each continuation contains a references to the next continuation, and continuations are constructed in a last-in first-out order. We'll now, once again, reify this structure. This time we'll create an explicit stack, giving rise to a stack-based *virtual machine* to run our code. We'll also introduce a compiler, transforming our code into a sequence of operations that run on this virtual machine. We'll then look at optimizing our virtual machine. As this code involves benchmarking, there is an #href("https://github.com/scalawithcats/stack-machine")[accompanying repository] that contains benchmarks you can run on your own computer.
 
 
 === Virtual and Abstract Machines
@@ -193,10 +193,7 @@ def eval: Double = {
 }
 ```
 
-I've implemented a simple benchmark for this code (see [the repository][stack-machine]) and it's roughly five times slower than the interpreter we started with. Clearly some optimization is needed.
-
-[stack-machine]: https://github.com/scalawithcats/stack-machine
-
+I've implemented a simple benchmark for this code (see #href("https://github.com/scalawithcats/stack-machine")[the repository]) and it's roughly five times slower than the interpreter we started with. Clearly some optimization is needed.
 
 === Effectful Interpreters
 

@@ -1,4 +1,4 @@
-#import "../../stdlib.typ": info, warning, solution
+#import "../../stdlib.typ": info, warning, solution, href
 == Abstracting GCounter to a Type Class
 
 
@@ -230,5 +230,5 @@ The complete code for this case study is quite long,
 but most of it is boilerplate setting up syntax
 for operations on the type class.
 We can cut down on this using compiler plugins
-such as [Simulacrum][link-simulacrum]
-and [Kind Projector][link-kind-projector].
+such as #href("https://github.com/mpilquist/simulacrum")[Simulacrum]
+and #href("https://github.com/typelevel/kind-projector")[Kind Projector].

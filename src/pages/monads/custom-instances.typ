@@ -1,4 +1,4 @@
-#import "../stdlib.typ": info, warning, exercise, solution
+#import "../stdlib.typ": info, warning, exercise, solution, href
 == Defining Custom Monads
 
 
@@ -194,7 +194,7 @@ Its only downside is that Cats cannot make guarantees about stack safety.
 
 The tail-recursive solution is much harder to write.
 We adapted this solution from
-[this Stack Overflow post][link-so-tree-tailrecm] by Nazarii Bardiuk.
+#href("https://stackoverflow.com/questions/44504790/cats-non-tail-recursive-tailrecm-method-for-monads")[this Stack Overflow post] by Nazarii Bardiuk.
 It involves an explicit depth first traversal of the tree,
 maintaining an `open` list of nodes to visit
 and a `closed` list of nodes to use to reconstruct the tree:

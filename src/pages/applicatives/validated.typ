@@ -1,4 +1,4 @@
-#import "../stdlib.typ": info, warning, solution
+#import "../stdlib.typ": info, warning, solution, href
 == Validated
 <sec:applicatives:validated>
 
@@ -165,8 +165,8 @@ We commonly use `Lists` or `Vectors` instead:
 ```
 
 The `cats.data` package also provides
-the [`NonEmptyList`][cats.data.NonEmptyList]
-and [`NonEmptyVector`][cats.data.NonEmptyVector]
+the #href("http://typelevel.org/cats/api/cats/data/NonEmptyList.html")[`NonEmptyList`]
+and #href("http://typelevel.org/cats/api/cats/data/NonEmptyVector.html")[`NonEmptyVector`]
 types that prevent us failing without at least one error:
 
 ```scala mdoc:silent

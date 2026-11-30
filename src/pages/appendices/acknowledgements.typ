@@ -1,4 +1,4 @@
-#import "../stdlib.typ": info, warning, solution
+#import "../stdlib.typ": info, warning, solution, href
 #heading(level: 1, "Acknowledgements")
 <sec:solutions>
 
@@ -102,7 +102,7 @@ and Yinka Erinle.
 
 If you spot an error or potential improvement,
 please raise an issue or submit a PR
-on the book's [Github page][link-github].
+on the book's #href("https://github.com/scalawithcats/scala-with-cats")[Github page].
 
 
 === Backers

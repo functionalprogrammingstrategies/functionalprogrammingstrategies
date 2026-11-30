@@ -1,4 +1,4 @@
-#import "../stdlib.typ": info, warning, solution
+#import "../stdlib.typ": info, warning, solution, href
 == Phantom Types 
 <sec:indexed-data:phantom>
 
@@ -14,7 +14,7 @@ A simple example involves units of measurement.
 Most of the world has standardized on SI units, such as metres and litres. 
 However, other measuring systems, such as Imperial units, remain in use some countries or in some niches within countries that otherwise use metric.
 Differences between different measurement systems can cause problems.
-A dramatic example is the [loss of the Mars orbiter][mars], caused by two software components using incompatible measurements (one using metric, and one using US customary measurements.)
+A dramatic example is the #href("https://en.wikipedia.org/wiki/Mars_Climate_Orbiter#Cause_of_failure")[loss of the Mars orbiter], caused by two software components using incompatible measurements (one using metric, and one using US customary measurements.)
 
 With phantom types we can annotate measurements with their units, which in turn can prevent us ever using incompatible units.
 Let's work with just length, which is sufficient to show the idea.
@@ -61,4 +61,3 @@ Indexed data, which we look at next, lets us discover what a type parameter is e
 Indexed codata, the subject of @sec:indexed-codata, lets us require that a type parameter is equal to some type before we can call a method.
 We'll solve the problem of multiplying lengths in that chapter.
 
-[mars]: https://en.wikipedia.org/wiki/Mars_Climate_Orbiter#Cause_of_failure
