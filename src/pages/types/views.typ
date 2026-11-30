@@ -24,7 +24,7 @@ For example, neither indices nor ages can be negated,
 but nonetheless we can negate any index or age that is represented as an `Int`.
 Similarly, we can perform bitwise operations on machine integers,
 but this is not semantically meaningful for, say, a timestamp.
-Furthermore, as we'll see in @sec:indexed-types,
+Furthermore, as we'll see in @sec:indexed-data,
 it can be useful to have types that have no representation,
 which the extensional view doesn't have much to say about.
 

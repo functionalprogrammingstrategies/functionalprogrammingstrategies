@@ -1,12 +1,13 @@
 #import "../stdlib.typ": info, warning, solution, chapter, href, exercise
-#chapter[Using Cats] <sec:cats>
+== Using Cats
+<sec:cats>
 
-In this Chapter we'll learn how to use the #href("https://typelevel.org/cats")[Cats] library.
+In this section we'll learn how to use the #href("https://typelevel.org/cats")[Cats] library.
 Cats provides two main things: type classes and their instances, and some useful data structures.
 Our focus will mostly be on the type classes, though we will touch on the data structures where appropriate.
 
 
-== Quick Start
+=== Quick Start
 
 The easiest, and recommended, way to use Cats is to add the following imports:
 
@@ -28,7 +29,7 @@ import cats.data.*
 ```
 
 
-== Using Cats
+=== Example: Show
 
 
 Let's now see how we work with Cats, 
@@ -84,7 +85,7 @@ import cats.syntax.show.* // for show
 ```
 
 
-=== Defining Custom Instances 
+==== Defining Custom Instances 
 <sec:cats:defining-custom-instances>
 
 As we learned in @sec:type-classes,

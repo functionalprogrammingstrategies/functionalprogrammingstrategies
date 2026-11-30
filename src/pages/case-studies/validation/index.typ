@@ -1,5 +1,5 @@
 #import "../../stdlib.typ": info, warning, solution, chapter
-#chapter[Case Study: Data Validation]
+#chapter[Case Study: Data Validation] <sec:case-study:validation>
 
 
 In this case study we will build a library for validation.

@@ -8,7 +8,7 @@ Many programmers have used and are intuitively familiar with monads,
 even if we don't know them by name.
 
 A monad in Scala is, informally, anything with a constructor and a `flatMap` method.
-All of the functors we saw in the last chapter are also monads,
+All of the functors we saw in @sec:functors are also monads,
 including `Option`, `List`, and `Future`.
 We even have special syntax to support monads: for comprehensions.
 However, despite the ubiquity of the concept,
@@ -35,7 +35,7 @@ We're going to solve the problem of explaining monads once and for all
 by stating very simply: a monad is a mechanism for _sequencing computations_.
 
 That was easy! Problem solved, right?
-But then again, last chapter we said functors
+But then again, in @sec:functors we said functors
 were a mechanism for exactly the same thing.
 Ok, maybe we need some more discussion...
 

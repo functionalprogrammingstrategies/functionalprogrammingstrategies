@@ -122,7 +122,7 @@ can be a challenge... as we shall see.
 
 #exercise([Branching out Further with Monads])
 
-Let's write a `Monad` for our `Tree` data type from last chapter.
+Let's write a `Monad` for our `Tree` data type from @sec:functors.
 Here's the type again:
 
 ```scala mdoc:silent

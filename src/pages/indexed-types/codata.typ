@@ -1,5 +1,5 @@
 #import "../stdlib.typ": info, warning, solution
-== Indexed Codata
+== Type Equalities as Evidence
 <sec:indexed-types:codata>
 
 
@@ -91,7 +91,7 @@ as we can think of type classes as evidence that a type implements a certain int
 ==== Exercise: Torque {-}
 
 
-In @sec:indexed-types:phantom we saw we could use phantom types to represent units.
+In @sec:indexed-data:phantom we saw we could use phantom types to represent units.
 We also ran into a limitation: we had no way to inspect the phantom types and hence make decisions based on them.
 Now, with indexed codata, we can do solve this problem.
 
@@ -270,7 +270,7 @@ Html.empty.head
   .h1("This Shouldn't Work")
 ```
 
-These error messages are not great. We'll address this in @sec:usability.
+These error messages are not great. *Can we do anything about this?*
 
 We can implement more complex protocols, such as those that can be represented by context-free or even context-sensitive grammars, using the same technique.
 

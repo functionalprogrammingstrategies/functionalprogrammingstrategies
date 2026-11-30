@@ -1,5 +1,5 @@
 #import "../../stdlib.typ": info, warning, solution, chapter
-#chapter[Case Study: CRDTs]
+#chapter[Case Study: CRDTs] <sec:case-study:crdt>
 
 
 In this case study we will explore

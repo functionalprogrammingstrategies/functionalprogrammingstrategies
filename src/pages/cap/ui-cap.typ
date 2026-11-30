@@ -36,7 +36,7 @@ It looks similar to the code for the reactive variables example, but notice that
 
 === Infrastructure
 
-We've already investigated the terminal in @sec:tagless-final:codata. Our usage here will be more involved, building full user interfaces, and as result we'll require more infrastructure. This code isn't particularly relevant to capability-passing, so we'll just quickly sketch it here. See the full code in the #href("https://github.com/functionalprogrammingstrategies/code")[code repository] for details.
+We've already investigated the terminal in @sec:codata-interpreters. Our usage here will be more involved, building full user interfaces, and as result we'll require more infrastructure. This code isn't particularly relevant to capability-passing, so we'll just quickly sketch it here. See the full code in the #href("https://github.com/functionalprogrammingstrategies/code")[code repository] for details.
 
 There are three broad categories of types in the infrastructure code:
 

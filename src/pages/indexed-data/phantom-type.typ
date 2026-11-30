@@ -1,6 +1,6 @@
 #import "../stdlib.typ": info, warning, solution
 == Phantom Types 
-<sec:indexed-types:phantom>
+<sec:indexed-data:phantom>
 
 
 Phantom types are a basic building block of indexed types, so we'll start with an example of them. A phantom type is simply a type parameter that doesn't correspond to any value. In the example below, the type parameter `A` is a phantom type, because there is no value of type `A`, while `B` is not because there is a value of that type.
@@ -56,6 +56,9 @@ in further processing.
 For example, force times length gives torque (with the SI unit of newton metres).
 However we cannot define a `*` method on `Length` that can only be called if the `Unit` is `Metre` using just the tool of phantom types.
 Similarly, we cannot define, say, a `toString` method that uses the `Unit` type to appropriately print the result.
-Solving these problems leads us to indexed codata, so let's now look at that.
+Solving these problems requires some way to inspect the phantom type.
+Indexed data, which we look at next, lets us discover what a type parameter is equal to when we destructure data.
+Indexed codata, the subject of @sec:indexed-codata, lets us require that a type parameter is equal to some type before we can call a method.
+We'll solve the problem of multiplying lengths in that chapter.
 
 [mars]: https://en.wikipedia.org/wiki/Mars_Climate_Orbiter#Cause_of_failure

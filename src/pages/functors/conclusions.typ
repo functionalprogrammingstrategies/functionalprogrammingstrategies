@@ -27,7 +27,7 @@ but even then it is rare to use them on their own.
 Functors form a foundational building block of
 several more interesting abstractions that we use all the time.
 In the following chapters we will look at two of these abstractions:
-*monads* and *applicative functors*.
+*applicative functors* and *monads*.
 
 Functors for collections are extremely important, as they transform each element independently of the rest.
 This allows us to parallelise or distribute

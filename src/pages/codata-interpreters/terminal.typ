@@ -1,14 +1,6 @@
 #import "../stdlib.typ": info, warning, solution, href
-== Codata Interpreters
-<sec:tagless-final:codata>
-
-In this section we'll explore codata interpreters, using a DSL for terminal interaction as a case study.
-The terminal is familiar to most programmers, and terminal applications are common for developer focused tools. Most terminal features are controlled by writing so-called escape codes to the terminal. However, applications benefit from higher-level abstractions, motivating textual user interface (TUI) libraries that present a more ergonomic interface#footnote[
-    If you're interested in TUI libraries you might like to look at the brilliantly named #href("https://github.com/ratatui/ratatui")[ratatui]  for Rust, Haskell's #href("https://github.com/jtdaugherty/brick")[brick], or #href("https://textual.textualize.io/")[Textual] for Python.
-]. Our library will showcase codata interpreters, monads, and the central role of designing for composition and reasoning. 
-
-
-=== The Terminal
+== The Terminal
+<sec:codata-interpreters:terminal>
 
 
 The modern terminal is an accretion of features that started with the VT-100 in 1978 and continues to this day#footnote[
@@ -35,7 +27,7 @@ The examples should work with any terminal from the last 40 years or so.
 If you're on Windows you can use Windows Terminal, #href("https://learn.microsoft.com/en-us/windows/wsl/about")[WSL], or another terminal that runs on Windows such as #href("https://wezfurlong.org/wezterm/index.html")[WezTerm].
 
 
-=== Color Codes
+== Color Codes
 
 We will start by writing color codes straight to the terminal.
 This will introduce us to controlling the terminal, and show the problems of using ANSI escape codes directly.
@@ -72,7 +64,7 @@ The string `"\u001b[31m"` tells the terminal to set the text foreground color to
 string `"\u001b[0m"` tells the terminal to reset all text styling to the default.
 
 
-=== The Trouble with Escape Codes
+== The Trouble with Escape Codes
 
 
 Escape codes are simple for the terminal to process but lack useful structure for the programmer generating them.
@@ -134,7 +126,7 @@ def printRedAndBold(output: String): Unit =
 This is not feasible to implement for all possible combinations of styles. The root problem is that our design is not compositional: there is no way to build a combination of styles from smaller pieces.
 
 
-=== Programs and Interpreters
+== Programs and Interpreters
 
 
 To solve the problem above we need `printRed` and `printBold` to accept not a `String` to print but a program to run. 
@@ -369,13 +361,13 @@ Having defined the structure of `Terminal`, the majority of the remaining code m
 Notice we don't need to implement combinators like `flatMap` or `>>` because we get them from the `State` monad. This is one of the big benefits of reusing abstractions like monads: we get a full library of methods without doing additional work.
 
 
-=== Composition and Reasoning
+== Composition and Reasoning
 
 
 In @sec:what-is-fp I argued that the core of functional programming is reasoning and composition. Both of these are central to this case study. We've explicitly designed the DSL for ease of reasoning. Indeed that's the whole point of creating a DSL instead of just spitting control codes at the terminal. An example is how we paid attention to making sure nested calls work as we'd expect. Composition comes in at two levels: both our design and our implementation are compositional. Within the case study we discussed compositionality in the design. Implementationally, a `Program` is a composition of the state monad and the functions inside the state monad. The state monad provides the sequential flow of the `Terminal` state, and the functions provide the domain specific actions.
 
 
-=== Codata and Extensibility
+== Codata and Extensibility
 
 
 We made a seemingly arbitrary choice to use a codata interpreter. Let's now explore this choice and its implications.
@@ -399,4 +391,4 @@ Program.print("Hello").map(_ => 42)
 
 Using the native representation of programs (i.e. functions) gives us the entire Scala language for free. In a data representation we have to reify every kind of expression we wish to support. There is a downside to this as well: we get Scala semantics whether we like them or not. A codata representation would not be appropriate if we wanted to make an exotic language that worked in a different way.
 
-We could factor the interpreter in different ways, and it would still be a codata interpreter. For example, we could put a method to write to the terminal on the `Terminal` type. This would give us a bit more flexibility as changing the implementation of `Terminal` could, say, write to a network socket or a terminal embedded in a browser. We still have the limitation that we cannot create truly different interpretations, such as serializing programs to disk, with the codata approach. We'll address this limitation in the next section where we look at tagless final.
+We could factor the interpreter in different ways, and it would still be a codata interpreter. For example, we could put a method to write to the terminal on the `Terminal` type. This would give us a bit more flexibility as changing the implementation of `Terminal` could, say, write to a network socket or a terminal embedded in a browser. We still have the limitation that we cannot create truly different interpretations, such as serializing programs to disk, with the codata approach. We'll address this limitation in @sec:tagless-final, where we look at tagless final.

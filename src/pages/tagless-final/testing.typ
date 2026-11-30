@@ -1,8 +1,9 @@
-#import "../../stdlib.typ": info, warning, solution, chapter
-#chapter[Case Study: Testing Asynchronous Code] <sec:case-studies:testing>
+#import "../stdlib.typ": info, warning, solution, chapter
+== Motivation: Testing Asynchronous Code
+<sec:case-studies:testing>
 
 
-We'll start with a straightforward case study:
+We'll start with a motivating example:
 how to simplify unit tests for asynchronous code
 by making them synchronous.
 
@@ -84,7 +85,7 @@ However, there is another alternative.
 Let's make our service code synchronous
 so our test works without modification!
 
-== Abstracting over Type Constructors
+=== Abstracting over Type Constructors
 
 
 We need to implement two versions of `UptimeClient`:
@@ -220,7 +221,7 @@ class TestUptimeClient(hosts: Map[String, Int])
 ```
 ]
 
-== Abstracting over Monads
+=== Abstracting over Monads
 
 
 Let's turn our attention to `UptimeService`.
@@ -367,7 +368,7 @@ def testTotalUptime() = {
 testTotalUptime()
 ```
 
-== Summary
+=== From Testing to Tagless Final
 
 
 This case study provides an example of how Cats can help us
@@ -397,6 +398,9 @@ There are also type classes like `ApplicativeError`
 and `MonadError` that help model failures
 as well as successful computations.
 
-Let's move on now to a more complex case study
-where type classes will help us produce something more interesting:
-a map-reduce-style framework for parallel processing.
+In the rest of this chapter we'll take this idea further.
+Here we abstracted over the effect our code uses,
+so we could swap asynchronous code for synchronous code in tests.
+Tagless final abstracts over the operations a program can use
+and the interpreters that run it,
+giving us the extensibility that codata interpreters lack.

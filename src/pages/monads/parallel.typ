@@ -2,8 +2,8 @@
 == Parallel
 
 
-In the previous section we saw that
-when call `product` on a type that
+In @sec:applicatives we saw that
+when we call `product` on a type that
 has a `Monad` instance
 we get sequential semantics.
 This makes sense from the point of view

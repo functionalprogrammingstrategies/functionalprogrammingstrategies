@@ -1,5 +1,5 @@
 #import "../../stdlib.typ": info, warning, solution
-== Summary
+== Conclusions
 
 
 In this case study we've seen how we can use type classes

@@ -263,5 +263,4 @@ other dependency injection techniques tend to be more appropriate.
   that `Reader` is implemented in terms of another type called `Kleisli`.
   *Kleisli arrows* provide a more general form of `Reader`
   that generalise over the type constructor of the result type.
-  We will encounter Kleislis again in @sec:monad-transformers.
 ]

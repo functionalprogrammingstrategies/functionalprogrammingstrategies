@@ -14,7 +14,7 @@ Let's start with some fundamental principles that will guide our design. The cor
 
 If we're not creating data structures, we should consider their dual, programs. This gives us a better model: we can build a way of specifying a program, a domain specific language (DSL), that can be repeatably applied to data. These programs may contain some state, so they can remember past interactions, but this is something for the program author to decide, not our DSL. 
 
-We have enough principles to get started. Let's now turn to the basic strategies introduced in @sec:part:foundations:
+We have enough principles to get started. Let's now turn to the basic strategies we've seen in this book:
 
 - data (@sec:adt) and codata (@sec:codata);
 - interpreters (@sec:interpreters); and
@@ -26,7 +26,7 @@ Our next strategy is the interpreter. Is this appropriate for our reactive `Stre
 
 The implication of using the interpreter strategy is we need to think about the elements of our algebra: the introduction forms, combinators, and elimination forms. We'll make a mental note to come back to this and move on to the next strategy.
 
-It's not clear how the next strategy, contextual abstraction, applies to `Stream`. However, there is a way to leverage the common type classes, introduced in @sec:part:type-classes, to help design the combinators of our algebra.
+It's not clear how the next strategy, contextual abstraction, applies to `Stream`. However, there is a way to leverage the common type classes, introduced in @sec:part:composition, to help design the combinators of our algebra.
 These type classes are useful because they are found in so many different situations.
 We can reverse that process and ask if they apply to ours.
 

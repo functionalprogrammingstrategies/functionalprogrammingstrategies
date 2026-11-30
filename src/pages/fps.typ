@@ -55,11 +55,24 @@
         font: "Lato",
         size: 12pt * 1.333 * 1.333 * 1.333
     )
+    let title = [#it.supplement #it.counter.display(it.numbering): #it.body]
+    // PDF bookmarks are only created for headings, so emit an invisible
+    // heading for the part. It is hidden by the level 1 heading rule below.
+    heading(
+        level: 1,
+        numbering: none,
+        outlined: false,
+        bookmarked: true,
+        supplement: [Part],
+        title
+    )
     align(left)[
-        #strong[#it.supplement #it.counter.display(it.numbering): #it.body]
+        #strong[#title]
     ]
 }
 #show heading.where(level: 1): it => {
+    // Invisible heading created by a part. See the part rule above.
+    if it.supplement == [Part] { return none }
     // Chapter heading starts on an odd page. Don't create a page break if the
     // page is already empty.
     pagebreak(weak: true, to: "odd")

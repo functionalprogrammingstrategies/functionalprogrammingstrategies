@@ -21,10 +21,8 @@ so we can run concurrent computations without mixing logs.
 from the `cats.data` package.
 This package provides instances of various type classes
 that produce useful semantics.
-Other examples from `cats.data` include
-the monad transformers that we will see in
-@sec:monad-transformers,
-and the `Validated` type
+Another example from `cats.data` is
+the `Validated` type
 we will encounter in @sec:applicatives.
 ]
 
@@ -49,8 +47,8 @@ is actually `WriterT[Id, Vector[String], Int]`
 instead of `Writer[Vector[String], Int]` as we might expect.
 In the spirit of code reuse,
 Cats implements `Writer` in terms of another type, `WriterT`.
-`WriterT` is an example of a new concept called a *monad transformer*,
-which we will cover in @sec:monad-transformers.
+`WriterT` is an example of a concept called a *monad transformer*,
+which we won't cover *Do we want to mention monad transformers somewhere?*.
 
 Let's try to ignore this detail for now.
 `Writer` is a type alias for `WriterT`,

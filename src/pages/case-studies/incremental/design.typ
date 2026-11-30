@@ -1,6 +1,6 @@
 == Designing Incremental Computing
 
-We're going to design our incremental computing library by applying strategies, just as we did in @sec:case-study:reactive:design. I want to once again note that reading the literature is a very appropriate strategy to use here---see the literature review in @sec:case-study:incremental:conclusions---but we're going to take the harder route and build it from scratch.
+We're going to design our incremental computing library by applying strategies, just as we did in @sec:case-study:reactive:design. I want to once again note that reading the literature is a very appropriate strategy to use here (see the literature review in @sec:case-study:incremental:conclusions) we're going to take the harder route and build it from scratch.
 
 We'll start with the API.
 Incremental programming is very similar to reactive programming, so we can use a similar API.

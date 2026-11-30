@@ -42,7 +42,7 @@ This is the essence of incremental computing:
 allowing values to change and recomputing their dependents,
 and only their dependents, following change.
 
-Reactive programming, which we met in @sec:case-study-reactive does a similar task.
+Reactive programming, which we met in @sec:case-study:reactive does a similar task.
 What is the precise difference between them,
 and when would we prefer one to the other?
 

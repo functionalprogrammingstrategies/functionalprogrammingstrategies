@@ -13,7 +13,7 @@ and _invariant functors_ respectively.
 
 #info(title: [This Section is Optional!])[
 You don't need to know about contravariant and invariant functors to understand monads,
-which are the most important type class in this book and the focus of the next chapter.
+which are the most important type class in this book and the focus of @sec:monads.
 However, contravariant and invariant do come in handy in
 our discussion of `Semigroupal` and `Applicative` in @sec:applicatives.
 

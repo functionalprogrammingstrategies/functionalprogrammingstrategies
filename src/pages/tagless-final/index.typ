@@ -1,13 +1,10 @@
 #import "../stdlib.typ": info, warning, solution, chapter
 #chapter[Tagless Final Interpreters] <sec:tagless-final>
 
-In this chapter we'll explore the codata approach to interpreters, building up to a strategy known as *tagless final*.
-Along the way we will build two interpreters: one for terminal interaction and one for user interfaces.
-
-We've seen the duality between data and codata in many places, starting with @sec:codata. 
-This chapter will begin by applying that duality to build an interpreter using codata, which contrasts with the data approach we saw in @sec:interpreters:reification.
-This will illustrate the technique and give us a concrete example to discuss its shortcoming.
-In particular we'll see that extensibility is limited, a problem we first encountered in @sec:codata:extensibility.
+In @sec:codata-interpreters we built a codata interpreter for terminal interaction,
+and saw that its extensibility is limited, a problem we first encountered in @sec:codata:extensibility.
+In this chapter we'll address this problem.
+Along the way we will build an interpreter for user interfaces.
 
 Solving the problem of extensibility, otherwise known as the *expression problem*, will lead us to tagless final. 
 In the context of interpreters, solving the expression problem means allowing extensibility of both the programs we write and the interpreters that run them.

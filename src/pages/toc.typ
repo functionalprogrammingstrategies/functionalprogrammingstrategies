@@ -29,32 +29,41 @@
 #include  "codata/extensibility.typ"
 #include  "codata/exercise.typ"
 #include  "codata/conclusions.typ"
+// Recursion, Control Flow, and Continuations
+#include  "recursion/index.typ"
+#include  "recursion/problem.typ"
+#include  "recursion/tail-calls.typ"
+#include  "recursion/cps.typ"
+#include  "recursion/trampolining.typ"
+#include  "recursion/easy.typ"
+// "recursion/control-flow.typ"               // TODO, optional: virtual threads, generators, backtracking
+#include  "recursion/conclusions.typ"
+
+// Part 2: Strategies for Composition
+#include  "parts/part2.typ"
 // Contextual Abstraction
 #include  "type-classes/index.typ"
-#include  "type-classes/given.typ"
+#include  "type-classes/given.typ"               // TODO: coherence / priority / orphans: expand here, or new section?
 #include  "type-classes/anatomy.typ"
 #include  "type-classes/composition.typ"
-#include  "type-classes/what.typ"
+#include  "type-classes/what.typ"                // TODO: type classes as codata, extensibility callback
 #include  "type-classes/display.typ"
-#include  "type-classes/instance-selection.typ"
+#include  "type-classes/using-cats.typ"
+#include  "type-classes/eq.typ"
+#include  "type-classes/instance-selection.typ"  // Type Classes and Variance
 #include  "type-classes/conclusions.typ"
-// Interpreters
-#include  "adt-interpreters/index.typ"
-#include  "adt-interpreters/regexp.typ"
-#include  "adt-interpreters/reification.typ"
-#include  "adt-interpreters/tail-recursion.typ"
-#include  "adt-interpreters/conclusions.typ"
-// Part 2: Type Classes
-#include  "parts/part2.typ"
-// Cats
-#include  "cats/index.typ"
-#include  "cats/equal.typ"
-#include  "cats/conclusions.typ"
 // Monoid
 #include  "monoids/index.typ"
 #include  "monoids/cats.typ"
 #include  "monoids/applications.typ"
-#include  "monoids/summary.typ"
+#include  "monoids/conclusions.typ"
+// Case Study: Compositional CRDTs
+#include  "case-studies/crdt/index.typ"          // TODO: rewrite using compositional CRDTs paper
+#include  "case-studies/crdt/eventual-consistency.typ"
+#include  "case-studies/crdt/g-counter.typ"
+#include  "case-studies/crdt/generalisation.typ"
+#include  "case-studies/crdt/abstraction.typ"
+#include  "case-studies/crdt/conclusions.typ"
 // Functor
 #include  "functors/index.typ"
 #include  "functors/cats.typ"
@@ -62,54 +71,81 @@
 #include  "functors/contravariant-invariant-cats.typ"
 #include  "functors/partial-unification.typ"
 #include  "functors/conclusions.typ"
+// Applicative
+#include  "applicatives/index.typ"
+#include  "applicatives/semigroupal.typ"
+#include  "applicatives/examples.typ"
+// "applicatives/validated.typ"                // DECISION: needed for error accumulation?
+#include  "applicatives/applicative.typ"
+#include  "applicatives/json.typ"                // TODO: case study, JSON decoding with simdjson-java (products)
+#include  "applicatives/conclusions.typ"
 // Monad
 #include  "monads/index.typ"
 #include  "monads/cats.typ"
 #include  "monads/id.typ"
 #include  "monads/either.typ"
-#include  "monads/monad-error.typ"
-#include  "monads/eval.typ"
+#include  "monads/monad-error.typ"               // DECISION: absorb case-studies/error-handling/index.typ, or cut it
+#include  "monads/parallel.typ"
+#include  "monads/eval.typ"                      // TODO: Eval is a trampoline
 #include  "monads/writer.typ"
 #include  "monads/reader.typ"
 #include  "monads/state.typ"
+#include  "monads/continuations.typ"             // TODO: continuation monad
+#include  "monads/json.typ"                      // TODO: JSON decoding continued, sums with flatMap
+#include  "monads/selective.typ"                 // TODO: selective functor, motivated by sum decoding
+#include  "monads/io.typ"                        // TODO: using IO as a monad
 #include  "monads/custom-instances.typ"
 #include  "monads/conclusions.typ"
-// Monad transformers
-#include  "monad-transformers/index.typ"
-#include  "monad-transformers/conclusions.typ"
-// Applicative
-#include  "applicatives/index.typ"
-#include  "applicatives/semigroupal.typ"
-#include  "applicatives/examples.typ"
-#include  "applicatives/parallel.typ"
-#include  "applicatives/applicative.typ"
-#include  "applicatives/conclusions.typ"
-// Parallel
-// Traverse
+// Case Study: Data Validation
+#include  "case-studies/validation/index.typ"
+#include  "case-studies/validation/sketch.typ"
+#include  "case-studies/validation/check.typ"
+#include  "case-studies/validation/map.typ"
+#include  "case-studies/validation/kleisli.typ"
+#include  "case-studies/validation/conclusions.typ"
+// Foldable and Traverse
 #include  "foldable-traverse/index.typ"
 #include  "foldable-traverse/foldable.typ"
 #include  "foldable-traverse/foldable-cats.typ"
-#include  "foldable-traverse/traverse.typ"
+#include  "foldable-traverse/traverse.typ"        // TODO: traverse over IO
 #include  "foldable-traverse/traverse-cats.typ"
 #include  "foldable-traverse/conclusions.typ"
+// Case Study: Map-Reduce
+#include  "case-studies/map-reduce/index.typ"
+
 // Part 3: Interpreters
 #include  "parts/part3.typ"
-// Indexed Types
+// Interpreters and Reification
+#include  "adt-interpreters/index.typ"           // TODO: open with "how does IO work?"
+#include  "adt-interpreters/regexp.typ"
+#include  "adt-interpreters/reification.typ"
+#include  "adt-interpreters/stack-safety.typ"
+#include  "adt-interpreters/conclusions.typ"
+// Indexed Data
+#include  "indexed-data/index.typ"
+#include  "indexed-data/phantom-type.typ"
+#include  "indexed-data/data.typ"
+#include  "indexed-data/path.typ"                // TODO: case study, HTTP route matching with Path
+#include  "indexed-data/conclusions.typ"
+// Codata Interpreters
+#include  "codata-interpreters/index.typ"
+#include  "codata-interpreters/terminal.typ"
+#include  "codata-interpreters/conclusions.typ"
+// Indexed Codata
 #include  "indexed-types/index.typ"
-#include  "indexed-types/phantom-type.typ"
 #include  "indexed-types/codata.typ"
-#include  "indexed-types/data.typ"
+#include  "indexed-types/response.typ"           // TODO: case study, HTTP response builder
 #include  "indexed-types/conclusions.typ"
 // Tagless Final
 #include  "tagless-final/index.typ"
-#include  "tagless-final/codata.typ"
+#include  "tagless-final/testing.typ"            // TODO: update to cats.syntax.all.* imports (conventions)
 #include  "tagless-final/tagless-final.typ"
 #include  "tagless-final/aui.typ"
 #include  "tagless-final/tagless-final-dx.typ"
 #include  "tagless-final/conclusions.typ"
 // Dependency Injection
 #include  "di/index.typ"
-#include  "di/requiring.typ"
+#include  "di/requiring.typ"                     // TODO: Reader already introduced in Monads; trim repetition
 #include  "di/providing.typ"
 #include  "di/bundling.typ"
 #include  "di/interpreters.typ"
@@ -131,11 +167,7 @@
 #include  "adt-optimization/stack-machine.typ"
 // "adt-optimization/effects.typ"
 #include  "adt-optimization/conclusions.typ"
-// Part 4: Craft
-// Part 5: Case Studies
-#include  "parts/part4.typ"
-#include  "usability/index.typ"
-
+// Case Study: Streams
 #include  "case-studies/stream/index.typ"
 #include  "case-studies/stream/design.typ"
 #include  "case-studies/stream/implementation.typ"
@@ -144,32 +176,16 @@
 #include  "case-studies/stream/further.typ"
 #include  "case-studies/stream/other.typ"
 #include  "case-studies/stream/conclusions.typ"
-
+// Case Study: Incremental Computing
 #include  "case-studies/incremental/index.typ"
 #include  "case-studies/incremental/design.typ"
 #include  "case-studies/incremental/dynamic.typ"
 #include  "case-studies/incremental/direct.typ"
 #include  "case-studies/incremental/conclusions.typ"
 
-#include  "case-studies/testing/index.typ"
-
-#include  "case-studies/error-handling/index.typ"
-
-#include  "case-studies/map-reduce/index.typ"
-
-#include  "case-studies/validation/index.typ"
-#include  "case-studies/validation/sketch.typ"
-#include  "case-studies/validation/check.typ"
-#include  "case-studies/validation/map.typ"
-#include  "case-studies/validation/kleisli.typ"
-#include  "case-studies/validation/conclusions.typ"
-
-#include  "case-studies/crdt/index.typ"
-#include  "case-studies/crdt/eventual-consistency.typ"
-#include  "case-studies/crdt/g-counter.typ"
-#include  "case-studies/crdt/generalisation.typ"
-#include  "case-studies/crdt/abstraction.typ"
-#include  "case-studies/crdt/summary.typ"
+// Not included:
+// - "case-studies/error-handling/index.typ" (DECISION: absorb into Monads or cut)
+// - "case-studies/parser/*" (DECISION open; probably cut)
 
 // Set styles apply only to the file in which they are defined,
 // so we have to define it here rather than in backmatter.typ

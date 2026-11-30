@@ -1,5 +1,5 @@
 #import "../stdlib.typ": info, warning, solution, chapter, href
-#chapter[Functors]
+#chapter[Functors] <sec:functors>
 
 
 In this chapter we will investigate *functors*,

@@ -14,7 +14,7 @@ To implement this algorithm we need three things:
 + a method that tests if a regular expression matches the empty string; and
 + a method that computes the derivative of a regular expression with respect to a given character.
 
-Our starting point is the basic reified interpreter we developed in the previous chapter. 
+Our starting point is the basic reified interpreter we developed in @sec:interpreters. 
 This is the simplest code and therefore the easiest to work with.
 
 ```scala mdoc:silent

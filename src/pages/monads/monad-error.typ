@@ -12,9 +12,7 @@ for raising and handling errors.
 You won't need to use `MonadError`
 unless you need to abstract over error handling monads.
 For example, you can use `MonadError`
-to abstract over `Future` and `Try`,
-or over `Either` and `EitherT`
-(which we will meet in @sec:monad-transformers).
+to abstract over `Future`, `Try`, and `Either`.
 
 If you don't need this kind of abstraction right now,
 feel free to skip onwards to @sec:monads:eval.

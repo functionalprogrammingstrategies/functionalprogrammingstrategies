@@ -20,4 +20,4 @@ Interpreters are so important because they are the key to enabling compositional
 
 Throughout this chapter we will explore the interpreter strategy by building a series of interpreters for regular expressions. We've chosen to use regular expressions because they are already familiar to many and they are simple to work with. This means we can focus on the details of the interpreter strategy without getting caught up in problem specific details, but we still end up with a realistic and useful result.
 
-We'll start with a basic implementation strategy that uses algebraic data types and structural recursion. We'll then look at transformations to turn our interpreter into a version that avoids using the stack and hence avoids the possibility of stack overflow.
+We'll start with a basic implementation strategy that uses algebraic data types and structural recursion. We'll then apply the techniques from @sec:recursion to turn our interpreter into a version that avoids using the stack and hence avoids the possibility of stack overflow.

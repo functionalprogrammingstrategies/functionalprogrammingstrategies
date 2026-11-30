@@ -3,7 +3,7 @@
 
 
 We'll now explore tagless final, an extension to the basic codata interpreter.
-In the terminal DSL case study we used an ad-hoc process to produce the DSL, fixing problems as we uncovered them. 
+In the terminal DSL in @sec:codata-interpreters we used an ad-hoc process to produce the DSL, fixing problems as we uncovered them. 
 In this section we will be more systematic, illustrating how we can apply strategies to derive code.
 This will in turn make it clearer how we can derive tagless final for the basic codata interpreter.
 

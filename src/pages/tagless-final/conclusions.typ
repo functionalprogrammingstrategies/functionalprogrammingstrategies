@@ -2,7 +2,7 @@
 == Conclusions
 
 
-In this chapter we looked at codata interpreters, and their extension to tagless final. Tagless final is particularly interesting because it solves the expression problem, allowing us to extend both the operations a program can perform and the interpretations of that program.
+In this chapter we looked at tagless final, an extension of the codata interpreters we saw in @sec:codata-interpreters. Tagless final is particularly interesting because it solves the expression problem, allowing us to extend both the operations a program can perform and the interpretations of that program.
 
 Our exploration of tagless final nicely illustrates the distinction between theory and craft introduced in @sec:intro:three-levels. We saw two different encoding of tagless final in Scala (three, if we count using context bounds as a different encoding). They are both tagless final at the theory level, but are very different to implement or use as a programmer. The "standard" encoding is relatively easy to implement for the library author, but tedious and potentially confusing for the user. The improved encoding places more work on the library author, but the user writes code in a natural style.
 

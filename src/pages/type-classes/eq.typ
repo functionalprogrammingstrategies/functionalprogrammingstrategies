@@ -1,5 +1,5 @@
 #import "../stdlib.typ": info, warning, exercise, solution, href
-== Example: Eq
+=== Example: Eq
 
 
 We will finish off this chapter by looking at another useful type class:
@@ -26,7 +26,7 @@ However, it's not technically a type error because
 and work around this problem.#footnote[Scala 3 has it's own solution to this problem, called #href("https://docs.scala-lang.org/scala3/reference/contextual/multiversal-equality.html")[multiversal equality]. It also uses a type class, in this case called `CanEqual`. With the correct imports or compiler flags we can get the compiler to complain if we try to perform an equality check that doesn't make sense. So in practice we don't need `Eq` any more. However it's a simple type class to work with and makes a good introduction to using Cats.]
 
 
-=== Equality, Liberty, and Fraternity
+==== Equality, Liberty, and Fraternity
 
 We can use `Eq` to define type-safe equality
 between instances of any given type:
@@ -48,7 +48,7 @@ provided there is an instance `Eq[A]` in scope:
  - `=!=` compares two objects for inequality.
 
 
-=== Comparing Ints
+==== Comparing Ints
 
 
 Let's look at a few examples. First we import the type class:
@@ -98,7 +98,7 @@ Again, comparing values of different types causes a compiler error:
 123 === "123"
 ```
 
-=== Comparing Options 
+==== Comparing Options 
 <sec:type-classes:comparing-options>
 
 
@@ -132,7 +132,7 @@ or using special syntax from #href("https://www.javadoc.io/doc/org.typelevel/cat
 ```
 
 
-=== Comparing Custom Types
+==== Comparing Custom Types
 
 
 We can define our own instances of `Eq` using the `Eq.instance` method,

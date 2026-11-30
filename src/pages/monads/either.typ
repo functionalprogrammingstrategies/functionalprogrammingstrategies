@@ -103,7 +103,7 @@ result1.fold(handleError, println)
 result2.fold(handleError, println)
 ```
 
-We have much more to say about error handling in @sec:error-handling.
+We have much more to say about error handling in *TBC*.
 
 
 === Cats Utilities
