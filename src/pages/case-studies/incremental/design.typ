@@ -1,4 +1,5 @@
 #import "../../stdlib.typ": href
+#import "figures.typ"
 == Designing Incremental Computing
 <sec:case-study:incremental:design>
 
@@ -70,9 +71,10 @@ We'll borrow more terms from streams to talk about this graph:
 the signals a `Signal` reads from are *upstream* of it,
 and the signals that read from it are *downstream*.
 
-// FIGURE: the dependency graph for the example below. Sources a and b at the
-// top, c = a.product(b) below them, d and e below c. Label upstream and
-// downstream.
+#figure(
+  figures.example-graph,
+  caption: [A graph of signals. Sources are drawn as squares, and arrows point downstream.],
+) <fig:incremental:example-graph>
 
 You might object that `set` isn't functional.
 It's a method that exists only to mutate state, and it breaks substitution:
@@ -185,7 +187,10 @@ val z = y.product(y).map { (l, r) =>
 
 Here `y` is used twice by `z`, forming a shape known as a *diamond*.
 
-// FIGURE: diamond. x at the top, y below it, two edges from y into z.
+#figure(
+  figures.diamond,
+  caption: [A diamond: `z` uses `y` twice.],
+) <fig:incremental:diamond>
 
 Now let's get the value of `z`.
 
@@ -212,7 +217,10 @@ In a larger graph these costs multiply.
 Each diamond doubles the work for everything above it,
 so a graph built from a chain of diamonds can do an exponential amount of work.
 
-// FIGURE: get on z walks upstream; every node recomputes, y twice.
+#figure(
+  figures.naive-get,
+  caption: [What `z.get` computes in the first implementation. Each use of `y` is computed separately, so the diamond becomes a tree.],
+) <fig:incremental:naive-get>
 
 The fix for both problems seems obvious:
 remember values we've already computed, and only compute them again when something upstream has changed.

@@ -1,0 +1,152 @@
+// Figures for the incremental computing case study. Each is a value to use as
+// the body of a #figure, e.g.
+//
+//   #figure(figures.example-graph, caption: [...])
+#import "../../sigfig.typ": *
+
+// The example graph from design.typ: c = a.product(b), d and e map c.
+#let example-graph = frame(diagram(
+  spacing: (1.6em, 2.4em),
+  sig((0, 0), "a", source: true),
+  sig((2, 0), "b", source: true),
+  sig((1, 1), "c"),
+  sig((0, 2), "d"),
+  sig((2, 2), "e"),
+  dep("a", "c"),
+  dep("b", "c"),
+  dep("c", "d"),
+  dep("c", "e"),
+  node((3.4, 0), text(size: 9pt, style: "italic")[upstream], stroke: none),
+  edge((3.4, 0.3), (3.4, 1.7), "<|-|>", stroke: 0.6pt + faint),
+  node((3.4, 2), text(size: 9pt, style: "italic")[downstream], stroke: none),
+))
+
+// The diamond from design.typ: z uses y twice.
+#let diamond = frame(diagram(
+  spacing: (2em, 3em),
+  sig((0, 0), "x", source: true),
+  sig((0, 1), "y"),
+  sig((0, 2), "z"),
+  dep("x", "y"),
+  dep("y", "z", bend: 45deg),
+  dep("y", "z", bend: -45deg),
+))
+
+// What z.get does in the first implementation: the diamond unrolled into a
+// tree, with y computed once per use.
+#let naive-get = frame(stack(
+  spacing: 1em,
+  align(center, diagram(
+    spacing: (1.6em, 2.4em),
+    sig((1, 0), "z", state: "computed"),
+    sig((0, 1), "y", state: "computed", id: "y1"),
+    sig((2, 1), "y", state: "computed", id: "y2"),
+    sig((0, 2), "x", source: true, id: "x1"),
+    sig((2, 2), "x", source: true, id: "x2"),
+    dep("y1", "z", kind: "pull"),
+    dep("y2", "z", kind: "pull"),
+    dep("x1", "y1", kind: "pull"),
+    dep("x2", "y2", kind: "pull"),
+  )),
+  align(center, legend(
+    ("computed", [computed]),
+    ("clean", [read, no work]),
+  )),
+))
+
+// Depth-first push on a diamond (eager caching), showing the glitch.
+#let eager-glitch = {
+  let dia(states, edges, note: none) = stack(
+    spacing: 0.6em,
+    diagram(
+      spacing: (1.4em, 2em),
+      ..("a", "b", "c", "d")
+        .zip(((1, 0), (0, 1), (2, 1), (1, 2)))
+        .map(((name, pos)) => sig(
+          pos,
+          name,
+          source: name == "a",
+          state: states.at(name, default: "clean"),
+        )),
+      ..(("a", "b"), ("a", "c"), ("b", "d"), ("c", "d")).map(((f, t)) => dep(
+        f,
+        t,
+        kind: edges.at(f + t, default: "plain"),
+      )),
+    ),
+    text(size: 8pt, note),
+  )
+
+  frame(stack(
+    spacing: 1em,
+    grid(
+      columns: (1fr, 1fr, 1fr),
+      column-gutter: 0.5em,
+      panel[(1) `a.set(5)` notifies `b`, which recomputes and notifies `d`][
+        #dia(
+          (a: "changed", b: "computed", d: "computed"),
+          (ab: "push", bd: "push"),
+          note: [new `b`, *old* `c`: a glitch],
+        )
+      ],
+      panel[(2) then `a` notifies `c`, which recomputes and notifies `d` again][
+        #dia(
+          (c: "computed", d: "computed"),
+          (ac: "push", cd: "push"),
+          note: [new `b`, new `c`: correct],
+        )
+      ],
+      panel[(3) Result: `d` was computed twice for one change][
+        #dia((:), (:), note: [4 computations, not 3])
+      ],
+    ),
+    align(center, legend(
+      ("computed", [set / recomputed]),
+      ("clean", [unchanged]),
+    )),
+  ))
+}
+
+// Push-pull: set marks downstream signals dirty, get recomputes only what it
+// needs.
+#let push-pull = {
+  let g(states, edges) = diagram(
+    spacing: (1.4em, 2.2em),
+    sig((0, 0), "a", source: true, state: states.at("a", default: "clean")),
+    sig((2, 0), "b", source: true, state: states.at("b", default: "clean")),
+    sig((0, 1), "c", state: states.at("c", default: "clean")),
+    sig((2, 1), "g", state: states.at("g", default: "clean")),
+    sig((0, 2), "e", state: states.at("e", default: "clean")),
+    sig((1, 2), "d", state: states.at("d", default: "clean")),
+    ..(("a", "c"), ("b", "g"), ("c", "e"), ("c", "d"), ("g", "d")).map(((
+      f,
+      t,
+    )) => dep(f, t, kind: edges.at(f + t, default: "plain"))),
+  )
+
+  frame(stack(
+    spacing: 1em,
+    grid(
+      columns: (1fr, 1fr, 1fr),
+      column-gutter: 0.5em,
+      panel[(1) Everything is up to date][#g((:), (:))],
+      panel[(2) `a.set(10)` pushes invalidation down][
+        #g(
+          (a: "changed", c: "dirty", e: "dirty", d: "dirty"),
+          (ac: "push", ce: "push", cd: "push"),
+        )
+      ],
+      panel[(3) `d.get` pulls, recomputing only what `d` needs][
+        #g(
+          (c: "computed", d: "computed", e: "dirty"),
+          (ac: "pull", cd: "pull", gd: "pull"),
+        )
+      ],
+    ),
+    align(center, legend(
+      ("changed", [set / recomputed]),
+      ("dirty", [dirty]),
+      ("clean", [clean]),
+    )),
+  ))
+}
