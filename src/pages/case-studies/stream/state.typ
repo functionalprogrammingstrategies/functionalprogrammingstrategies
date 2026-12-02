@@ -1,5 +1,6 @@
 #import "../../stdlib.typ": exercise, solution
 == Handling State
+<sec:case-study:reactive:state>
 
 Our next feature will be a constructor to create a `Stream` from a `Seq`. This will get us to think more deeply about semantics and show how we can handle state within an interpreter.
 
