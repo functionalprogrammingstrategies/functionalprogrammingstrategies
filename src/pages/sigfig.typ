@@ -1,6 +1,6 @@
 // A small library for drawing signal dependency graphs in the book's style.
 // Every state is distinguished by line style as well as colour, so the
-// figures survive black and white printing.
+// figures work in black and white printing.
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, node, edge
 #import "stdlib.typ": target
 
@@ -37,6 +37,9 @@
   }
 }
 
+// The width of a signal's node: the side of a square, the diameter of a circle
+#let sig-size = 2.2em
+
 // A signal. Sources are drawn as squares, derived signals as circles.
 // The node is named after the signal, so edges can refer to it by name. Pass
 // id when the same signal appears more than once in a diagram.
@@ -50,9 +53,13 @@
     pos,
     body,
     name: label(if id == none { name } else { id }),
-    shape: if source { rect } else { circle },
-    width: 2.2em,
-    height: 2.2em,
+    ..if source {
+      (shape: rect, width: sig-size, height: sig-size)
+    } else {
+      // Fletcher circumscribes a circle around a given width and height, so
+      // give the radius instead to make the circle sig-size across.
+      (shape: circle, radius: sig-size / 2)
+    },
     ..style,
   )
 }
