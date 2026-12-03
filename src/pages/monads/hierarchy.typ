@@ -1,4 +1,5 @@
 #import "../stdlib.typ": info, warning, solution
+#import "figures.typ"
 == The Hierarchy of Sequencing Type Classes
 <sec:monads:hierarchy>
 
@@ -10,7 +11,7 @@ that concern themselves with sequencing computations in different ways.
 the relationship between the type classes covered in this book.
 
 #figure(
-    image("../applicatives/hierarchy.png"),
+    figures.hierarchy,
     caption: [Monad type class hierarchy]
 )<fig:applicatives:hierarchy>
 
