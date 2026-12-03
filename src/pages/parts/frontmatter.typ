@@ -1,4 +1,4 @@
-#import "../stdlib.typ": title-page, target
+#import "../stdlib.typ": title-page, target, fonts
 
 #let parts-and-headings = figure.where(kind: "part", outlined: true).or(heading.where(outlined: true))
 
@@ -8,7 +8,7 @@
     // page is already empty.
     pagebreak(weak: true, to: "odd")
     set text(
-        font: "Lato",
+        font: fonts.heading,
         size: 12pt * 1.333 * 1.333 * 1.333)
     it
     v(12pt * 1.333)
@@ -16,7 +16,7 @@
 #show heading.where(level: 2): it => {
     v(12pt)
     set text(
-        font: "Lato",
+        font: fonts.heading,
         size: 12pt * 1.333 * 1.333)
     it
     v(12pt * 1.333)
@@ -24,7 +24,7 @@
 #show heading.where(level: 3): it => {
     v(12pt / 1.2)
     set text(
-        font: "Lato",
+        font: fonts.heading,
         size: 12pt * 1.333)
     it
     v(12pt)
@@ -32,7 +32,7 @@
 #show heading.where(level: 4): it => {
     v(12pt / 1.2 / 1.2)
     set text(
-        font: "Lato",
+        font: fonts.heading,
         size: 12pt)
     it
     v(12pt)

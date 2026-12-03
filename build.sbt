@@ -155,17 +155,33 @@ pdfFile := outputDirectory.value / "functional-programming-strategies.pdf"
 val htmlFile = settingKey[File]("The HTML book file name.")
 htmlFile := outputDirectory.value / "functional-programming-strategies.html"
 
+val printPdfFile = settingKey[File]("The print edition PDF book file name.")
+printPdfFile := outputDirectory.value / "functional-programming-strategies-print.pdf"
+
+// Typst only uses the fonts bundled in the fonts directory, so the build
+// doesn't depend on the fonts installed on the machine.
+val typstFontOptions = settingKey[String]("Typst options to select fonts.")
+typstFontOptions := s"--ignore-system-fonts --font-path ${baseDirectory.value / "fonts"}"
+
 val typstPdf = taskKey[File]("Build the PDF using Typst")
 typstPdf := {
   streams.value.log.info("Building PDF using typst")
-  s"typst compile --format pdf ${typstDirectory.value}/fps.typ ${pdfFile.value}".!
+  s"typst compile ${typstFontOptions.value} --format pdf ${typstDirectory.value}/fps.typ ${pdfFile.value}".!
   pdfFile.value
+}
+
+val typstPrintPdf =
+  taskKey[File]("Build the print edition PDF, with mirrored margins, using Typst")
+typstPrintPdf := {
+  streams.value.log.info("Building print edition PDF using typst")
+  s"typst compile ${typstFontOptions.value} --input edition=print --format pdf ${typstDirectory.value}/fps.typ ${printPdfFile.value}".!
+  printPdfFile.value
 }
 
 val typstHtml = taskKey[File]("Build the HTML using Typst")
 typstHtml := {
   streams.value.log.info("Building HTML using typst")
-  s"typst compile --features html --format html ${typstDirectory.value}/fps.typ ${htmlFile.value}".!
+  s"typst compile ${typstFontOptions.value} --features html --format html ${typstDirectory.value}/fps.typ ${htmlFile.value}".!
   htmlFile.value
 }
 

@@ -184,3 +184,25 @@
 //
 // Allows us to use target function outside HTML export
 #let target = dictionary(std).at("target", default: () => "paged")
+
+// Fonts. These are bundled in the fonts directory at the root of the
+// repository, and the build passes that directory to Typst with --font-path.
+#let fonts = (
+    body: "Source Serif 4",
+    heading: "Lato",
+    code: "Source Code Pro",
+)
+
+// The edition being built, set with `typst compile --input edition=...`.
+//  - "pdf" (the default) is for reading on screen, and has equal left and
+//    right margins.
+//  - "print" is for a printed book, and has mirrored margins with a wider
+//    inside margin for the binding.
+#let edition = {
+    let edition = sys.inputs.at("edition", default: "pdf")
+    assert(
+        edition in ("pdf", "print"),
+        message: "Unknown edition " + repr(edition) + ". Expected \"pdf\" or \"print\"."
+    )
+    edition
+}
