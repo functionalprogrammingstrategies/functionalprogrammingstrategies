@@ -150,3 +150,65 @@
     )),
   ))
 }
+
+// The example graph with per-signal states and edge kinds, for figures that
+// step through what happens to it.
+#let example-graph-with(states, edges) = diagram(
+  spacing: (1.4em, 2.2em),
+  ..("a", "b", "c", "d", "e")
+    .zip(((0, 0), (2, 0), (1, 1), (0, 2), (2, 2)))
+    .map(((name, pos)) => sig(
+      pos,
+      name,
+      source: name in ("a", "b"),
+      state: states.at(name, default: "clean"),
+    )),
+  ..(("a", "c"), ("b", "c"), ("c", "d"), ("c", "e")).map(((f, t)) => dep(
+    f,
+    t,
+    kind: edges.at(f + t, default: "plain"),
+  )),
+)
+
+// Lazy caching: changing a source makes every cached value downstream of it
+// out of date.
+#let stale-cache = frame(stack(
+  spacing: 1em,
+  align(center, example-graph-with(
+    (a: "changed", c: "dirty", d: "dirty", e: "dirty"),
+    (:),
+  )),
+  align(center, legend(
+    ("changed", [set]),
+    ("dirty", [out of date]),
+    ("clean", [up to date]),
+  )),
+))
+
+// Lazy caching: two sinks share c. The first get brings c up to date, so the
+// second can stop at c instead of going all the way to the sources.
+#let shared-upstream = frame(stack(
+  spacing: 1em,
+  grid(
+    columns: (1fr, 1fr),
+    column-gutter: 0.5em,
+    panel[(1) `d.get` pulls from the sources, recomputing `c` and `d`][
+      #example-graph-with(
+        (c: "computed", d: "computed", e: "dirty"),
+        (ac: "pull", bc: "pull", cd: "pull"),
+      )
+    ],
+    panel[(2) `e.get` finds `c` is up to date, and stops there][
+      #example-graph-with(
+        (a: "unused", b: "unused", e: "computed"),
+        (ac: "unused", bc: "unused", ce: "pull"),
+      )
+    ],
+  ),
+  align(center, legend(
+    ("computed", [recomputed]),
+    ("dirty", [out of date]),
+    ("clean", [up to date]),
+    ("unused", [not visited]),
+  )),
+))
