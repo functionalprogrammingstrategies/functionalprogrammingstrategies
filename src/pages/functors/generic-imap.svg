@@ -58,7 +58,7 @@
                 <use id="Star-1" mask="url(#mask-10)" fill="#FFFFFF" xlink:href="#path-9"></use>
                 <use id="Path-1" mask="url(#mask-12)" fill="#000000" xlink:href="#path-11"></use>
             </g>
-            <polygon id="Path-1" fill="#F6A623" points="1241 121 1273 121 1273 105 1305 136.598214 1273 169 1273 153 1241 153"></polygon>
+            <polygon id="Path-1" fill="#76956e" points="1241 121 1273 121 1273 105 1305 136.598214 1273 169 1273 153 1241 153"></polygon>
             <text id="F[A]" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                 <tspan x="312.6" y="314">F[A]</tspan>
             </text>
@@ -68,7 +68,7 @@
             <text id="A-=&gt;-B" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                 <tspan x="683.4" y="314">A =&gt; B</tspan>
             </text>
-            <text id="," font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#F6A623">
+            <text id="," font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#76956e">
                 <tspan x="886.4" y="185">,</tspan>
             </text>
             <text id="B-=&gt;-A" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
@@ -86,7 +86,7 @@
                 </g>
                 <use id="Rectangle-1" mask="url(#mask-20)" xlink:href="#path-19"></use>
             </g>
-            <text id="imap" font-family="FiraMono-Bold, Fira Mono" font-size="51.2" font-weight="bold" fill="#F6A623">
+            <text id="imap" font-family="FiraMono-Bold, Fira Mono" font-size="51.2" font-weight="bold" fill="#76956e">
                 <tspan x="447.06" y="148">imap</tspan>
             </text>
         </g>

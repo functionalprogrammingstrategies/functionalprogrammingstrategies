@@ -2,7 +2,7 @@
 // Every state is distinguished by line style as well as colour, so the
 // figures work in black and white printing.
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, node, edge
-#import "stdlib.typ": target
+#import "stdlib.typ": target, palette
 
 // Typst's HTML export can't lay out a diagram directly, so in HTML we render
 // it to an inline SVG with html.frame. Wrap every figure body in this.
@@ -11,8 +11,8 @@
 }
 
 #let ink = rgb("#333333")
-#let accent = rgb("#996666") // the book's link colour
-#let tint = rgb("#F0E0E0")
+#let accent = palette.accent
+#let tint = palette.mint
 #let faint = rgb("#BBBBBB")
 
 // Node states:

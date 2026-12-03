@@ -21,11 +21,11 @@
             <text id="Machine-A" font-family="Helvetica" font-size="42" font-weight="normal" fill="#000000">
                 <tspan x="582.431641" y="71">Machine A</tspan>
             </text>
-            <polygon id="Path-1-Copy-2" fill="#F6A623" transform="translate(1327.645430, 221.000000) scale(-1, 1) translate(-1327.645430, -221.000000) " points="1220 201.290861 1395.29086 201 1395.29086 181 1435.29086 220.497767 1395.29086 261 1395.29086 241 1220 241.290861"></polygon>
+            <polygon id="Path-1-Copy-2" fill="#76956e" transform="translate(1327.645430, 221.000000) scale(-1, 1) translate(-1327.645430, -221.000000) " points="1220 201.290861 1395.29086 201 1395.29086 181 1435.29086 220.497767 1395.29086 261 1395.29086 241 1220 241.290861"></polygon>
             <text id="Incoming-requests" font-family="Helvetica" font-size="36" font-weight="normal" fill="#000000">
                 <tspan x="1274.42383" y="182">Incoming requests</tspan>
             </text>
-            <polygon id="Path-1-Copy-2" fill="#F6A623" points="326 201.290861 501.290861 201 501.290861 181 541.290861 220.497767 501.290861 261 501.290861 241 326 241.290861"></polygon>
+            <polygon id="Path-1-Copy-2" fill="#76956e" points="326 201.290861 501.290861 201 501.290861 181 541.290861 220.497767 501.290861 261 501.290861 241 326 241.290861"></polygon>
             <text id="Incoming-requests" font-family="Helvetica" font-size="36" font-weight="normal" fill="#000000">
                 <tspan x="190.423828" y="182">Incoming requests</tspan>
             </text>

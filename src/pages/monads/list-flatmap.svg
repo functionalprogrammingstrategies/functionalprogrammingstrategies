@@ -69,11 +69,11 @@
                 <use fill="#000000" fill-rule="evenodd" xlink:href="#path-11"></use>
                 <path stroke="#000000" stroke-width="4" d="M1000,125 L1038,125 L1040,125 L1040,123 L1040,107.785615 L1075.17152,142.515525 L1040,178.128649 L1040,163 L1040,161 L1038,161 L1000,161 L1000,125 Z"></path>
             </g>
-            <polygon id="Path-1-Copy-2" fill="#F6A623" points="1339 123 1379 123 1379 103 1419 142.497767 1379 183 1379 163 1339 163"></polygon>
+            <polygon id="Path-1-Copy-2" fill="#76956e" points="1339 123 1379 123 1379 103 1419 142.497767 1379 183 1379 163 1339 163"></polygon>
             <text id="List[A]-Copy" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                 <tspan x="271.3" y="317">List[A]</tspan>
             </text>
-            <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#F6A623">
+            <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#76956e">
                 <tspan x="495.6" y="159">flatMap</tspan>
             </text>
             <text id="List[B]-Copy" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">

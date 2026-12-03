@@ -65,8 +65,8 @@
                     </g>
                 </g>
             </g>
-            <polygon id="Path-1" fill="#F6A623" points="1221 127 1261 127 1261 107 1301 146.497767 1261 187 1261 167 1221 167"></polygon>
-            <text id="|+|" font-family="FiraMono-Bold, Fira Mono" font-size="56" font-weight="bold" fill="#F6A623">
+            <polygon id="Path-1" fill="#76956e" points="1221 127 1261 127 1261 107 1301 146.497767 1261 187 1261 167 1221 167"></polygon>
+            <text id="|+|" font-family="FiraMono-Bold, Fira Mono" font-size="56" font-weight="bold" fill="#76956e">
                 <tspan x="611.1" y="169">|+|</tspan>
             </text>
         </g>

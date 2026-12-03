@@ -56,7 +56,7 @@
             <text id="Machine-A" font-family="Helvetica" font-size="42" font-weight="normal" fill="#000000">
                 <tspan x="582.431641" y="71">Machine A</tspan>
             </text>
-            <polygon id="Path-1-Copy-2" fill="#F6A623" points="326 201.290861 501.290861 201 501.290861 181 541.290861 220.497767 501.290861 261 501.290861 241 326 241.290861"></polygon>
+            <polygon id="Path-1-Copy-2" fill="#76956e" points="326 201.290861 501.290861 201 501.290861 181 541.290861 220.497767 501.290861 261 501.290861 241 326 241.290861"></polygon>
             <text id="Incoming-request" font-family="Helvetica" font-size="36" font-weight="normal" fill="#000000">
                 <tspan x="211.423828" y="182">Incoming request</tspan>
             </text>

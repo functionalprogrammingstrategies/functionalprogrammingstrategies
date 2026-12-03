@@ -1,4 +1,4 @@
-#import "stdlib.typ": title, authors, target, fonts, edition
+#import "stdlib.typ": title, authors, target, fonts, edition, palette
 
 #set document(
     title: title,
@@ -60,7 +60,7 @@
 #include "parts/frontmatter.typ"
 
 // Main matter
-#show link: set text(rgb("#996666"))
+#show link: set text(palette.accent)
 
 #pagebreak(to: "odd")
 #show: it => context {

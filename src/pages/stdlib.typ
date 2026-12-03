@@ -1,7 +1,24 @@
-#let callout(body, title: none, fill: blue, title-color: white, body-color: black) = {
+// Colour palette, taken from the cat illustrations.
+#let palette = (
+    // Sage green, from the cats' eyes, darkened for contrast on white. Used
+    // for links, callout bars, and lines in figures.
+    accent: rgb("#4a6e42"),
+    // The sage green of the cats' eyes. Used for large shapes in figures,
+    // such as arrows, where the darker accent is too heavy.
+    accent-light: rgb("#76956e"),
+    // Mint, from the cats' eyes. Used for fills.
+    mint: rgb("#cdffdd"),
+    // Pink, from the cats' ears and tongues. Used for warnings, and as a
+    // second colour in figures.
+    pink: rgb("#dc6b6b"),
+)
+
+// A box with a coloured bar down the left. The background defaults to a pale
+// tint of the bar colour.
+#let callout(body, title: none, fill: blue, background: auto, title-color: white, body-color: black) = {
     block(
         stroke: (left: 8pt + fill),
-        fill: color.mix((white, 70%), (fill, 30%)),
+        fill: if background == auto { color.mix((white, 88%), (fill, 12%)) } else { background },
         width: 100%,
         inset: 16pt
     )[
@@ -18,8 +35,8 @@
 
 // Presets
 
-#let info-color = rgb("#5BC0DE")
-#let warning-color = rgb("#F0AD4E")
+#let info-color = palette.accent
+#let warning-color = palette.pink
 
 #let note = callout.with(
     fill: rgb(21, 30, 44),
@@ -28,11 +45,13 @@
 
 #let info = callout.with(
     fill: info-color,
+    background: color.mix((white, 55%), (palette.mint, 45%)),
     title-color: rgb(21, 122, 255),
     body-color: black)
 
 #let warning = callout.with(
     fill: warning-color,
+    background: color.mix((white, 90%), (palette.pink, 10%)),
     title-color: rgb(233, 151, 63),
     body-color: black)
 

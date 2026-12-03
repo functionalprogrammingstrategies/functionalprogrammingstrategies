@@ -46,7 +46,7 @@
                 </g>
             </g>
             <use id="Path-1" stroke="#000000" mask="url(#mask-10)" stroke-width="8" fill="#000000" xlink:href="#path-9"></use>
-            <polygon id="Path-1" fill="#F6A623" points="1388 123 1428 123 1428 103 1468 142.497767 1428 183 1428 163 1388 163"></polygon>
+            <polygon id="Path-1" fill="#76956e" points="1388 123 1428 123 1428 103 1468 142.497767 1428 183 1428 163 1388 163"></polygon>
             <text id="Future[A]" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                 <tspan x="187.6" y="317">Future[A]</tspan>
             </text>
@@ -56,7 +56,7 @@
             <text id="A-=&gt;-Future[B]" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                 <tspan x="875.6" y="317">A =&gt; Future[B]</tspan>
             </text>
-            <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#F6A623">
+            <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#76956e">
                 <tspan x="453.2" y="158">flatMap</tspan>
             </text>
         </g>

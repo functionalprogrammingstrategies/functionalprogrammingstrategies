@@ -51,7 +51,7 @@
                 </g>
                 <polygon id="Polygon" stroke="#000000" stroke-width="4" points="52.6785259 0.853169549 105.357052 39.126359 85.2356454 101.05368 20.1214064 101.05368 -6.39488462e-14 39.126359"></polygon>
             </g>
-            <polygon id="Path-1" fill="#F6A623" points="1154 85 1194 85 1194 65 1234 104.497767 1194 145 1194 125 1154 125"></polygon>
+            <polygon id="Path-1" fill="#76956e" points="1154 85 1194 85 1194 65 1234 104.497767 1194 145 1194 125 1154 125"></polygon>
             <text id="A-=&gt;-X" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                 <tspan x="272.4" y="282">A =&gt; X</tspan>
             </text>
@@ -61,7 +61,7 @@
             <text id="B-=&gt;-A" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                 <tspan x="890.4" y="282">B =&gt; A</tspan>
             </text>
-            <text id="contramap" font-family="FiraMono-Bold, Fira Mono" font-size="51.2000008" font-weight="bold" fill="#F6A623">
+            <text id="contramap" font-family="FiraMono-Bold, Fira Mono" font-size="51.2000008" font-weight="bold" fill="#76956e">
                 <tspan x="517.759998" y="123">contramap</tspan>
             </text>
         </g>

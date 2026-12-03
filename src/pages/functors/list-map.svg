@@ -57,11 +57,11 @@
                 <use id="Star-1" mask="url(#mask-16)" xlink:href="#path-15"></use>
             </g>
             <use id="Path-1-Copy" stroke="#000000" mask="url(#mask-18)" stroke-width="8" fill="#000000" xlink:href="#path-17"></use>
-            <polygon id="Path-1-Copy-2" fill="#F6A623" points="1080 123 1120 123 1120 103 1160 142.497767 1120 183 1120 163 1080 163"></polygon>
+            <polygon id="Path-1-Copy-2" fill="#76956e" points="1080 123 1120 123 1120 103 1160 142.497767 1120 183 1120 163 1080 163"></polygon>
             <text id="List[A]-Copy" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                 <tspan x="171.8" y="317">List[A]</tspan>
             </text>
-            <text id="map-copy" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#F6A623">
+            <text id="map-copy" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#76956e">
                 <tspan x="397.4" y="159">map</tspan>
             </text>
             <text id="List[B]-Copy" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">

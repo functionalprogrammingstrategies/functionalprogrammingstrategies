@@ -71,7 +71,7 @@
             <use id="Star-1" stroke="#000000" mask="url(#mask-14)" stroke-width="8" fill="#FFFFFF" xlink:href="#path-13"></use>
             <use id="Star-1" stroke="#000000" mask="url(#mask-16)" stroke-width="8" fill="#FFFFFF" xlink:href="#path-15"></use>
             <use id="Path-1" stroke="#000000" mask="url(#mask-18)" stroke-width="8" fill="#000000" xlink:href="#path-17"></use>
-            <polygon id="Path-1" fill="#F6A623" points="1843 120 1883 120 1883 100 1923 139.497767 1883 180 1883 160 1843 160"></polygon>
+            <polygon id="Path-1" fill="#76956e" points="1843 120 1883 120 1883 100 1923 139.497767 1883 180 1883 160 1843 160"></polygon>
             <text id="F[A]" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                 <tspan x="285.1" y="314">F[A]</tspan>
             </text>
@@ -88,10 +88,10 @@
             <use id="Rectangle-1" stroke="#000000" mask="url(#mask-22)" stroke-width="8" xlink:href="#path-21"></use>
             <use id="Rectangle-1" stroke="#000000" mask="url(#mask-24)" stroke-width="8" xlink:href="#path-23"></use>
             <use id="Rectangle-1" stroke="#000000" mask="url(#mask-26)" stroke-width="8" xlink:href="#path-25"></use>
-            <text id="foldRight" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#F6A623">
+            <text id="foldRight" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#76956e">
                 <tspan x="470.4" y="155">foldRight</tspan>
             </text>
-            <text id="," font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#F6A623">
+            <text id="," font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#76956e">
                 <tspan x="1054.6" y="151">,</tspan>
             </text>
         </g>

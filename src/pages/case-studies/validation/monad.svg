@@ -62,8 +62,8 @@
                     <rect id="Rectangle-1" stroke="#000000" stroke-width="4" x="215.079177" y="2.25282714" width="128.920823" height="128.233654" rx="8"></rect>
                     <polygon id="Polygon" stroke="#000000" stroke-width="4" fill="#FFFFFF" points="280.082597 23 326.165194 56.2656167 308.563208 110.090515 251.601986 110.090515 234 56.2656167"></polygon>
                 </g>
-                <polygon id="Path-1" fill="#F6A623" points="1178.50097 53.2075929 1209.71954 53.2075929 1209.71954 37.6987076 1240.9381 68.3270246 1209.71954 99.7342488 1209.71954 84.2253635 1178.50097 84.2253635"></polygon>
-                <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="45" font-weight="bold" fill="#F6A623">
+                <polygon id="Path-1" fill="#76956e" points="1178.50097 53.2075929 1209.71954 53.2075929 1209.71954 37.6987076 1240.9381 68.3270246 1209.71954 99.7342488 1209.71954 84.2253635 1178.50097 84.2253635"></polygon>
+                <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="45" font-weight="bold" fill="#76956e">
                     <tspan x="375.781673" y="82">flatMap</tspan>
                 </text>
             </g>
@@ -89,8 +89,8 @@
                 <text id="A-=&gt;-F[C]" font-family="FiraMono-Regular, Fira Mono" font-size="40" font-weight="normal" fill="#000000">
                     <tspan x="1001.5103" y="214">A =&gt; F[C]</tspan>
                 </text>
-                <polygon id="Path-1" fill="#F6A623" points="837.116054 52.4547658 868.334623 52.4547658 868.334623 36.9458805 899.553191 67.5741975 868.334623 98.9814216 868.334623 83.4725363 837.116054 83.4725363"></polygon>
-                <text font-family="FiraMono-Bold, Fira Mono" font-size="45" font-weight="bold" fill="#F6A623">
+                <polygon id="Path-1" fill="#76956e" points="837.116054 52.4547658 868.334623 52.4547658 868.334623 36.9458805 899.553191 67.5741975 868.334623 98.9814216 868.334623 83.4725363 837.116054 83.4725363"></polygon>
+                <text font-family="FiraMono-Bold, Fira Mono" font-size="45" font-weight="bold" fill="#76956e">
                     <tspan x="380.238395" y="81.6195477">map</tspan>
                 </text>
                 <g id="Group-12" transform="translate(937.000000, 0.000000)">

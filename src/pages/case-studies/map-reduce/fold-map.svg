@@ -137,13 +137,13 @@
                 <tspan x="593.456055" y="980">4. Final result</tspan>
             </text>
             <g id="reduce-label" transform="translate(547.000000, 648.000000)">
-                <polygon id="arrow" fill="#F6A623" transform="translate(154.071618, 40.000000) rotate(-270.000000) translate(-154.071618, -40.000000) " points="114.071618 20 154.071618 20 154.071618 3.55271368e-15 194.071618 39.4977671 154.071618 80 154.071618 60 114.071618 60"></polygon>
+                <polygon id="arrow" fill="#76956e" transform="translate(154.071618, 40.000000) rotate(-270.000000) translate(-154.071618, -40.000000) " points="114.071618 20 154.071618 20 154.071618 3.55271368e-15 194.071618 39.4977671 154.071618 80 154.071618 60 114.071618 60"></polygon>
                 <text font-family="Helvetica" font-size="36" font-weight="normal" fill="#000000">
                     <tspan x="0.41015625" y="44">3. Fold/reduce step</tspan>
                 </text>
             </g>
             <g id="map-label" transform="translate(607.000000, 350.000000)">
-                <polygon id="arrow" fill="#F6A623" transform="translate(99.000000, 40.000000) rotate(-270.000000) translate(-99.000000, -40.000000) " points="59 20 99 20 99 3.55271368e-15 139 39.4977671 99 80 99 60 59 60"></polygon>
+                <polygon id="arrow" fill="#76956e" transform="translate(99.000000, 40.000000) rotate(-270.000000) translate(-99.000000, -40.000000) " points="59 20 99 20 99 3.55271368e-15 139 39.4977671 99 80 99 60 59 60"></polygon>
                 <text font-family="Helvetica" font-size="36" font-weight="normal" fill="#000000">
                     <tspan x="0.448242188" y="42">2. Map step</tspan>
                 </text>

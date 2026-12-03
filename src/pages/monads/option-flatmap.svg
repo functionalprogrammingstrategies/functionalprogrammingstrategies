@@ -69,11 +69,11 @@
             </g>
             <use id="Oval-1" stroke="#000000" mask="url(#mask-20)" stroke-width="8" fill="#FFFFFF" xlink:href="#path-19"></use>
             <use id="Path-1" stroke="#000000" mask="url(#mask-22)" stroke-width="8" fill="#000000" xlink:href="#path-21"></use>
-            <polygon id="Path-1" fill="#F6A623" points="1342 120 1382 120 1382 100 1422 139.497767 1382 180 1382 160 1342 160"></polygon>
+            <polygon id="Path-1" fill="#76956e" points="1342 120 1382 120 1382 100 1422 139.497767 1382 180 1382 160 1342 160"></polygon>
             <text id="Option[A]" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                 <tspan x="247.1" y="314">Option[A]</tspan>
             </text>
-            <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#F6A623">
+            <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#76956e">
                 <tspan x="494.2" y="156">flatMap</tspan>
             </text>
             <text id="Option[B]" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">

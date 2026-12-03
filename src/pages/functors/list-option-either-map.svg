@@ -48,11 +48,11 @@
                     <use fill="#000000" fill-rule="evenodd" xlink:href="#path-3"></use>
                     <path stroke="#000000" stroke-width="4" d="M853,122 L891,122 L893,122 L893,120 L893,104.785615 L928.171517,139.515525 L893,175.128649 L893,160 L893,158 L891,158 L853,158 L853,122 Z"></path>
                 </g>
-                <polygon id="Path-1-Copy-4" fill="#F6A623" points="1181 120 1221 120 1221 100 1261 139.497767 1221 180 1221 160 1181 160"></polygon>
+                <polygon id="Path-1-Copy-4" fill="#76956e" points="1181 120 1221 120 1221 100 1261 139.497767 1221 180 1221 160 1181 160"></polygon>
                 <text id="Either[E,-A]" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                     <tspan x="173.8" y="314">Either[E, A]</tspan>
                 </text>
-                <text id="map-copy-2" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#F6A623">
+                <text id="map-copy-2" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#76956e">
                     <tspan x="498.4" y="156">map</tspan>
                 </text>
                 <text id="Either[E,-B]" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
@@ -110,11 +110,11 @@
                     <use fill="#000000" fill-rule="evenodd" xlink:href="#path-14"></use>
                     <path stroke="#000000" stroke-width="4" d="M853,122 L891,122 L893,122 L893,120 L893,104.785615 L928.171517,139.515525 L893,175.128649 L893,160 L893,158 L891,158 L853,158 L853,122 Z"></path>
                 </g>
-                <polygon id="Path-1" fill="#F6A623" points="1181 120 1221 120 1221 100 1261 139.497767 1221 180 1221 160 1181 160"></polygon>
+                <polygon id="Path-1" fill="#76956e" points="1181 120 1221 120 1221 100 1261 139.497767 1221 180 1221 160 1181 160"></polygon>
                 <text id="Option[A]" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                     <tspan x="255.6" y="314">Option[A]</tspan>
                 </text>
-                <text id="map" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#F6A623">
+                <text id="map" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#76956e">
                     <tspan x="498.4" y="156">map</tspan>
                 </text>
                 <text id="Option[B]" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
@@ -166,11 +166,11 @@
                     <use fill="#000000" fill-rule="evenodd" xlink:href="#path-23"></use>
                     <path stroke="#000000" stroke-width="4" d="M851,125 L889,125 L891,125 L891,123 L891,107.785615 L926.171517,142.515525 L891,178.128649 L891,163 L891,161 L889,161 L851,161 L851,125 Z"></path>
                 </g>
-                <polygon id="Path-1-Copy-2" fill="#F6A623" points="1179 123 1219 123 1219 103 1259 142.497767 1219 183 1219 163 1179 163"></polygon>
+                <polygon id="Path-1-Copy-2" fill="#76956e" points="1179 123 1219 123 1219 103 1259 142.497767 1219 183 1219 163 1179 163"></polygon>
                 <text id="List[A]-Copy" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                     <tspan x="270.8" y="317">List[A]</tspan>
                 </text>
-                <text id="map-copy" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#F6A623">
+                <text id="map-copy" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#76956e">
                     <tspan x="496.4" y="159">map</tspan>
                 </text>
                 <text id="List[B]-Copy" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">

@@ -50,7 +50,7 @@
                 <use id="Rectangle-1" mask="url(#mask-10)" xlink:href="#path-9"></use>
             </g>
             <use id="Path-1" stroke="#000000" mask="url(#mask-12)" stroke-width="8" fill="#000000" xlink:href="#path-11"></use>
-            <polygon id="Path-1" fill="#F6A623" points="1339 120 1379 120 1379 100 1419 139.497767 1379 180 1379 160 1339 160"></polygon>
+            <polygon id="Path-1" fill="#76956e" points="1339 120 1379 120 1379 100 1419 139.497767 1379 180 1379 160 1339 160"></polygon>
             <text id="F[A]" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                 <tspan x="300.1" y="314">F[A]</tspan>
             </text>
@@ -64,7 +64,7 @@
                 <use id="Oval-1" mask="url(#mask-14)" fill="#FFFFFF" xlink:href="#path-13"></use>
                 <use id="Rectangle-1" mask="url(#mask-16)" xlink:href="#path-15"></use>
             </g>
-            <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#F6A623">
+            <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="64" font-weight="bold" fill="#76956e">
                 <tspan x="496.2" y="155">flatMap</tspan>
             </text>
         </g>

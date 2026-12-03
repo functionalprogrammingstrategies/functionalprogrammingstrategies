@@ -57,8 +57,8 @@
                     <rect id="Rectangle-1" stroke="#000000" stroke-width="4" x="215.079177" y="2.25282714" width="128.920823" height="128.233654" rx="8"></rect>
                     <polygon id="Polygon" stroke="#000000" stroke-width="4" fill="#FFFFFF" points="280.082597 23 326.165194 56.2656167 308.563208 110.090515 251.601986 110.090515 234 56.2656167"></polygon>
                 </g>
-                <polygon id="Path-1" fill="#F6A623" points="1178.50097 53.2075929 1209.71954 53.2075929 1209.71954 37.6987076 1240.9381 68.3270246 1209.71954 99.7342488 1209.71954 84.2253635 1178.50097 84.2253635"></polygon>
-                <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="45" font-weight="bold" fill="#F6A623">
+                <polygon id="Path-1" fill="#76956e" points="1178.50097 53.2075929 1209.71954 53.2075929 1209.71954 37.6987076 1240.9381 68.3270246 1209.71954 99.7342488 1209.71954 84.2253635 1178.50097 84.2253635"></polygon>
+                <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="45" font-weight="bold" fill="#76956e">
                     <tspan x="375.781673" y="82">flatMap</tspan>
                 </text>
             </g>

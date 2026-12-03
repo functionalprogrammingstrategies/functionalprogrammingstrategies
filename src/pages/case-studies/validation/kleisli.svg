@@ -27,10 +27,10 @@
                 <text id="A-=&gt;-F[A]" font-family="FiraMono-Regular, Fira Mono" font-size="42" font-weight="normal" fill="#000000">
                     <tspan x="59.4670213" y="215">A =&gt; F[A]</tspan>
                 </text>
-                <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="45" font-weight="bold" fill="#F6A623">
+                <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="45" font-weight="bold" fill="#76956e">
                     <tspan x="365.781673" y="82">flatMap</tspan>
                 </text>
-                <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="45" font-weight="bold" fill="#F6A623">
+                <text id="flatMap" font-family="FiraMono-Bold, Fira Mono" font-size="45" font-weight="bold" fill="#76956e">
                     <tspan x="940.781673" y="82">flatMap</tspan>
                 </text>
                 <text id="A-=&gt;-F[B]" font-family="FiraMono-Regular, Fira Mono" font-size="40" font-weight="normal" fill="#000000">

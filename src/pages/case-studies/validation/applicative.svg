@@ -70,14 +70,14 @@
                     </g>
                 </g>
             </g>
-            <polygon id="Path-1" fill="#F6A623" points="1344 127 1384 127 1384 107 1424 146.497767 1384 187 1384 167 1344 167"></polygon>
-            <text id="," font-family="FiraMono-Bold, Fira Mono" font-size="56" font-weight="bold" fill="#F6A623">
+            <polygon id="Path-1" fill="#76956e" points="1344 127 1384 127 1384 107 1424 146.497767 1384 187 1384 167 1344 167"></polygon>
+            <text id="," font-family="FiraMono-Bold, Fira Mono" font-size="56" font-weight="bold" fill="#76956e">
                 <tspan x="540.2" y="169">,</tspan>
             </text>
-            <text id=").tupled" font-family="FiraMono-Bold, Fira Mono" font-size="56" font-weight="bold" fill="#F6A623">
+            <text id=").tupled" font-family="FiraMono-Bold, Fira Mono" font-size="56" font-weight="bold" fill="#76956e">
                 <tspan x="1043.1" y="169">).tupled</tspan>
             </text>
-            <text id="(" font-family="FiraMono-Bold, Fira Mono" font-size="56" font-weight="bold" fill="#F6A623">
+            <text id="(" font-family="FiraMono-Bold, Fira Mono" font-size="56" font-weight="bold" fill="#76956e">
                 <tspan x="39.2" y="169">(</tspan>
             </text>
         </g>
