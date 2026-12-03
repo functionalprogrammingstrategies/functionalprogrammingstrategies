@@ -1,30 +1,14 @@
-== Implementation
+== Implementing Caching
 
-We will take a codata approach to implementation.
+In the previous section we implemented a very basic approach to incremental computing,
+and saw that we could make it much more efficient by implementing caching: trading space for time.
+In this section we'll do just that, moving through three different implementations:
+we'll start with caching in a pull-based model, then switch to push-based evaluation,
+before finally combining the two in a push-pull model that gives the best of both worlds.
 
-What is the API:
 
-- get (tracking dependencies; needs context)
-- peek (not tracking)
-- set (root nodes only)
+=== Lazy Caching
 
-Implement. Nodes need to know their dependencies: upstream or downstream
-depending on pull or push.
-
-In reactive programming we solve this by constructing the dependency graph explicitly.
-
-Solve by capturing a thunk. Rerun the thunk. Pull based. Evalutes only when
-needed. Not needed = not evaluated. Still does more work than
-necessary. How to make more efficient?
-
-No effects (we'll get back to this eventually). This means we can cache and only
-reevalute when a value changes. Dirty bit (stale). Needs to be transitive
-property. If a node is stale all downstream nodes are stale. Thunks implicitly
-hold upstream references. Need explicit downstream references. Listeners and context.
-
-Dependencies can change dynamically. E.g. `if`. Need to tell upstream to unsubscribe listeners.
-
-Push / pull and eager / lazy
 
 Effects. Something needs to run every time a dependency changes, not just when
 it is needed. Eager counterpart to lazy signals.
