@@ -3,6 +3,7 @@
 //
 //   #figure(figures.example-graph, caption: [...])
 #import "../../sigfig.typ": *
+#import "../../stdlib.typ": palette
 
 // The example graph from design.typ: c = a.product(b), d and e map c.
 #let example-graph = frame(diagram(
@@ -186,23 +187,24 @@
   )),
 ))
 
-// Lazy caching: two sinks share c. The first get brings c up to date, so the
-// second can stop at c instead of going all the way to the sources.
+// Lazy caching: two sinks share c. The first get recomputes c. The second
+// still walks all the way to the sources, as a pull-based node can only find
+// out about changes by asking, but it doesn't recompute c.
 #let shared-upstream = frame(stack(
   spacing: 1em,
   grid(
     columns: (1fr, 1fr),
     column-gutter: 0.5em,
-    panel[(1) `d.get` pulls from the sources, recomputing `c` and `d`][
+    panel[(1) `d.get` checks the sources, and recomputes `c` and `d`][
       #example-graph-with(
         (c: "computed", d: "computed", e: "dirty"),
         (ac: "pull", bc: "pull", cd: "pull"),
       )
     ],
-    panel[(2) `e.get` finds `c` is up to date, and stops there][
+    panel[(2) `e.get` checks the sources again, but only recomputes `e`][
       #example-graph-with(
-        (a: "unused", b: "unused", e: "computed"),
-        (ac: "unused", bc: "unused", ce: "pull"),
+        (e: "computed"),
+        (ac: "pull", bc: "pull", ce: "pull"),
       )
     ],
   ),
@@ -210,6 +212,45 @@
     ("computed", [recomputed]),
     ("dirty", [out of date]),
     ("clean", [up to date]),
-    ("unused", [not visited]),
   )),
 ))
+
+// Lazy caching with version numbers, after a.set(5) and then d.get. Each node
+// is annotated with its version, and each edge with the version of the
+// upstream node that the downstream node last saw. e last saw an older version
+// of c than c's current one, so e must recompute.
+#let versions = {
+  let version(pos, n) = node(
+    pos,
+    text(size: 8pt, style: "italic")[v#n],
+    stroke: none,
+  )
+  let seen(n, stale: false) = if stale {
+    text(fill: palette.pink, weight: "bold")[saw v#n]
+  } else [saw v#n]
+
+  frame(stack(
+    spacing: 1em,
+    align(center, diagram(
+      spacing: (2.2em, 2.6em),
+      sig((0, 0), "a", source: true),
+      sig((2, 0), "b", source: true),
+      sig((1, 1), "c"),
+      sig((0, 2), "d"),
+      sig((2, 2), "e", state: "dirty"),
+      version((-0.55, 0), 1),
+      version((2.55, 0), 0),
+      version((1.55, 1), 2),
+      version((-0.55, 2), 2),
+      version((2.55, 2), 1),
+      dep("a", "c", note: seen(1), note-side: right),
+      dep("b", "c", note: seen(0), note-side: left),
+      dep("c", "d", note: seen(2), note-side: right),
+      dep("c", "e", note: seen(1, stale: true), note-side: left),
+    )),
+    align(center, legend(
+      ("dirty", [out of date]),
+      ("clean", [up to date]),
+    )),
+  ))
+}

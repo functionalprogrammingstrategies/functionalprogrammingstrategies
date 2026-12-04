@@ -66,12 +66,16 @@
 
 // A dependency, drawn in the direction data flows (upstream to downstream).
 // kind: "plain", "push" (invalidation or recomputation travelling down),
-// "pull" (a demand travelling up), or "unused".
-#let dep(from, to, kind: "plain", bend: 0deg) = {
+// "pull" (a demand travelling up), or "unused". note is an optional label
+// drawn beside the edge, on note-side (left or right, looking along the edge).
+#let dep(from, to, kind: "plain", bend: 0deg, note: none, note-side: auto) = {
+  let note-args = if note == none { (:) } else {
+    (label: text(size: 8pt, note), label-sep: 0.3em, label-side: note-side)
+  }
   if kind == "plain" {
-    edge(label(from), label(to), "-|>", stroke: 0.7pt + ink, bend: bend)
+    edge(label(from), label(to), "-|>", stroke: 0.7pt + ink, bend: bend, ..note-args)
   } else if kind == "push" {
-    edge(label(from), label(to), "-|>", stroke: 1.4pt + accent, bend: bend)
+    edge(label(from), label(to), "-|>", stroke: 1.4pt + accent, bend: bend, ..note-args)
   } else if kind == "pull" {
     // Drawn against the data flow, from the reader back to what it reads
     edge(
@@ -80,9 +84,10 @@
       "-|>",
       stroke: (paint: accent, thickness: 1.2pt, dash: "dotted"),
       bend: bend,
+      ..note-args,
     )
   } else if kind == "unused" {
-    edge(label(from), label(to), "-|>", stroke: 0.6pt + faint, bend: bend)
+    edge(label(from), label(to), "-|>", stroke: 0.6pt + faint, bend: bend, ..note-args)
   }
 }
 
