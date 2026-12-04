@@ -33,16 +33,17 @@
 ))
 
 // What z.get does in the first implementation: the diamond unrolled into a
-// tree, with y computed once per use.
+// tree, with y computed once per use. Upstream is at the top, as in the other
+// figures, so the tree hangs upside down from z.
 #let naive-get = frame(stack(
   spacing: 1em,
   align(center, diagram(
     spacing: (1.6em, 2.4em),
-    sig((1, 0), "z", state: "computed"),
+    sig((0, 0), "x", source: true, id: "x1"),
+    sig((2, 0), "x", source: true, id: "x2"),
     sig((0, 1), "y", state: "computed", id: "y1"),
     sig((2, 1), "y", state: "computed", id: "y2"),
-    sig((0, 2), "x", source: true, id: "x1"),
-    sig((2, 2), "x", source: true, id: "x2"),
+    sig((1, 2), "z", state: "computed"),
     dep("y1", "z", kind: "pull"),
     dep("y2", "z", kind: "pull"),
     dep("x1", "y1", kind: "pull"),
