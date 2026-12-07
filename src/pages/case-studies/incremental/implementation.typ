@@ -334,6 +334,12 @@ each node will keep a list of its listeners.
 Nodes that depend on others will implement `Listener`, and subscribe to the nodes immediately upstream.
 When a source is set, or a node is told to recompute, it will update its cache and then tell its listeners to recompute.
 This will propagate the change throughout the downstream graph, updating all the cached values.
+@fig:incremental:eager-push shows an example.
+
+#figure(
+  figures.eager-push,
+  caption: [Eager caching. `a.set(5)` updates every cache downstream of `a`, so later calls to `get` have nothing to do.],
+) <fig:incremental:eager-push>
 
 The signals created by `map` and `product` are both listeners and signals:
 they listen to the signals upstream of them, and notify the signals downstream.

@@ -215,6 +215,29 @@
   )),
 ))
 
+// Eager caching: set pushes the change to everything downstream, so get has
+// nothing to do. Compare to shared-upstream.
+#let eager-push = frame(stack(
+  spacing: 1em,
+  grid(
+    columns: (1fr, 1fr),
+    column-gutter: 0.5em,
+    panel[(1) `a.set(5)` recomputes `c`, which in turn recomputes `d` and `e`][
+      #example-graph-with(
+        (a: "changed", c: "computed", d: "computed", e: "computed"),
+        (ac: "push", cd: "push", ce: "push"),
+      )
+    ],
+    panel[(2) `d.get` and `e.get` return cached values, and do no work][
+      #example-graph-with((:), (:))
+    ],
+  ),
+  align(center, legend(
+    ("computed", [set / recomputed]),
+    ("clean", [up to date]),
+  )),
+))
+
 // Lazy caching with version numbers, after a.set(5) and then d.get. Each node
 // is annotated with its version, and each edge with the version of the
 // upstream node that the downstream node last saw. e last saw an older version
