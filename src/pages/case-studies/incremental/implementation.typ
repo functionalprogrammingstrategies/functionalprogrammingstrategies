@@ -3,7 +3,7 @@
 
 In the previous section we implemented a very basic approach to incremental computing,
 and saw that we could make it much more efficient by implementing caching.
-In this section we'll do just that, evolving our implementation through lazy caching, to eager invalidation, and finishing with a push-pull model that gives the best of both worlds.
+In this section we'll do just that, evolving our implementation through lazy caching, to eager caching, and finishing with a push-pull model that gives the best of both worlds.
 
 
 === Lazy Caching
@@ -299,6 +299,222 @@ Our first version of caching is a big improvement.
 We have reduced recomputation to once per change, not once per use.
 However, there are still improvements to be made.
 We saw that a full graph traversal is required on every `get`, to check the version numbers.
-Worse, the traversal follows every path, so in the diamond `y` is checked twice on every `get`. A chain of diamonds would do an exponential amount of checking, though checking is much cheaper than recomputing.
-We could avoid all of this if sources could tell their downstream dependents they have changed.
-That's what we'll look at next.
+Worse, the traversal follows every path, so in the diamond `y` is checked twice on every `get`.
+A chain of diamonds would do an exponential amount of checking, though checking is much cheaper than recomputing.
+Next we'll see how to avoid this traversal.
+
+
+=== Eager Caching
+
+With lazy caching, as we just saw, a call to `get` does a full check of every path from the node to its sources.
+This work could be avoided if a source could notify its downstream dependents that it has changed.
+*Eager caching*, which we'll explore in this section, does exactly this.
+In this model, nodes maintain references to their immediate downstream dependents,
+and recompute all downstream caches when a source is updated.
+This avoids the checks that lazy caching requires, though we'll find it imposes costs of its own.
+
+Eager caching is the dual of lazy caching.
+In lazy caching, updating a source does almost no work, whereas calling `get` checks everything upstream and recomputes whatever is out of date.
+In eager caching, updating a source recomputes all downstream caches, whereas calling `get` just returns an already computed value.
+You may recall we saw the same relationship between pull-based and push-based streams in @sec:case-study:reactive:other.
+
+The core of eager caching is building the graph of references to downstream nodes.
+What does an upstream node need to know about its dependents?
+Only that they can be told to recompute.
+We'll represent this with an interface called `Listener`.
+
+```scala mdoc:reset:silent
+trait Listener:
+  /** Called when an upstream signal has changed. */
+  def recompute(): Unit
+```
+
+To build the graph of references,
+each node will keep a list of its listeners.
+Nodes that depend on others will implement `Listener`, and subscribe to the nodes immediately upstream.
+When a source is set, or a node is told to recompute, it will update its cache and then tell its listeners to recompute.
+This will propagate the change throughout the downstream graph, updating all the cached values.
+
+The signals created by `map` and `product` are both listeners and signals:
+they listen to the signals upstream of them, and notify the signals downstream.
+They differ only in how they compute their value, so they can share code in one class, `Derived`.
+Here's the implementation.
+
+```scala mdoc:silent
+trait Signal[A]:
+  self =>
+
+  private var listeners: List[Listener] = List.empty
+
+  private def subscribe(listener: Listener): Unit =
+    listeners = listeners :+ listener
+
+  protected def notifyListeners(): Unit =
+    listeners.foreach(_.recompute())
+
+  def get: A
+
+  def map[B](f: A => B): Signal[B] =
+    val signal = Derived(() => f(self.get))
+    self.subscribe(signal)
+    signal
+
+  def product[B](that: Signal[B]): Signal[(A, B)] =
+    val signal = Derived(() => (self.get, that.get))
+    self.subscribe(signal)
+    that.subscribe(signal)
+    signal
+
+/** A signal computed from other signals. */
+class Derived[A](compute: () => A) extends Signal[A], Listener:
+  private var value: A = compute()
+
+  def get: A = value
+
+  def recompute(): Unit =
+    value = compute()
+    notifyListeners()
+
+class State[A](initialValue: A) extends Signal[A]:
+  private var value: A = initialValue
+
+  def get: A = value
+
+  def set(newValue: A): Unit =
+    value = newValue
+    notifyListeners()
+
+  def update(f: A => A): Unit =
+    set(f(value))
+
+object Signal:
+  def apply[A](value: A): State[A] =
+    State(value)
+```
+
+The version numbers have gone.
+They let a signal ask if anything had changed, and now it doesn't need to ask.
+Initialization is also simpler.
+A `Derived` signal computes its value when it is created, so there is always a value in the cache.
+
+The upstream references haven't gone.
+They are inside the `compute` function, which calls `get` on the upstream signals.
+The listeners are an addition, so the graph now has references in both directions.
+
+Once again our tests show we haven't changed the results of `get`.
+Let's see how much work we do, using the same diamond as before.
+
+```scala mdoc:silent
+var count = 0
+
+val x = Signal(1)
+val y = x.map { v =>
+  count += 1
+  v + 1
+}
+val z = y.product(y).map { (l, r) =>
+  count += 1
+  l + r
+}
+```
+
+We haven't called `get` yet, but the work is already done.
+
+```scala mdoc
+count
+z.get
+count
+```
+
+Creating the signals takes 2 units of work, and calling `get` adds nothing.
+Now let's change `x`.
+
+```scala mdoc
+x.set(2)
+count
+```
+
+That's 3 more units of work, where lazy caching needed only 2.
+The extra work comes from `y.product(y)`, which subscribes to `y` twice.
+The product is notified twice when `y` changes, and each time it notifies `z`.
+So `z` is computed twice for a single change.
+
+We could fix this example by checking for duplicate subscriptions, but that wouldn't solve the underlying problem.
+We'll see why if we make a diamond with two different signals in the middle.
+This time we'll record the inputs used each time we compute `d`.
+
+```scala mdoc:silent
+var inputs = List.empty[(Int, Int)]
+
+val a = Signal(1)
+val b = a.map(v => v + 1)
+val c = a.map(v => v * 2)
+val d = b.product(c).map { (l, r) =>
+  inputs = inputs :+ (l, r)
+  l + r
+}
+```
+
+When we create `d` it is computed once, from the initial values of `b` and `c`.
+What happens when we change `a`?
+
+```scala mdoc
+inputs
+a.set(5)
+inputs
+```
+
+The last entry, `(6, 10)`, is correct.
+The one before it, `(6, 2)`, is not.
+It combines the new value of `b` with the old value of `c`, and there is no value of `a` for which `b` is `6` and `c` is `2`.
+This is a *glitch*: a transient value computed from a mix of old and new inputs.
+We mentioned glitches when we discussed push-based streams in @sec:case-study:reactive:other.
+@fig:incremental:eager-glitch shows how it happens.
+Notifications travel depth first, so `b` notifies everything downstream of it before `c` has heard about the change.
+
+#figure(
+  figures.eager-glitch,
+  caption: [A glitch. `d` is computed twice for one change, the first time using an out of date value of `c`.],
+) <fig:incremental:eager-glitch>
+
+Does this matter?
+The glitch is gone by the time `set` returns, so `get` never sees it.
+The function we passed to `map`, however, does see it.
+If that function has an effect, such as updating a user interface, the user may see the glitch as well.
+Even a pure function can be in trouble.
+It might rely on a relationship between its inputs that always holds in our specification, such as an index being within the bounds of a list, and fail when a glitch breaks it.
+Our hidden state is no longer completely hidden.
+
+Glitches also mean wasted work.
+Each diamond doubles the number of notifications passed downstream, so a chain of diamonds is once again exponential.
+Lazy caching had the same problem, but there we repeated a cheap check.
+Here we repeat the computation itself.
+
+A standard solution to glitches is to recompute signals in *topological order*, meaning a signal is only recomputed once everything upstream of it is up to date.
+This also means each signal is computed at most once per change.
+We won't implement topological ordering because we're about to find a simpler solution.
+
+Topological ordering wouldn't solve all our problems, though:
+
+- We recompute values that nobody reads.
+  Every `set` recomputes everything downstream of the source.
+  If we call `set` a hundred times before we call `get`, the work done by the first ninety-nine calls is wasted.
+
+- Signals are never released.
+  A signal is referenced by everything it listens to, so it cannot be garbage collected while its sources are in use.
+  Even if our program has forgotten about it, it will be recomputed on every change.
+
+So is eager caching worse than lazy caching?
+Not always.
+If we change sources rarely and read signals often, it's very useful that `get` is free.
+If we change sources often and read only a few signals, lazy caching does less work.
+Each is wasteful where the other is efficient.
+
+Look at what each does well, though.
+Eager caching is good at finding out what has changed, because sources tell their dependents.
+Lazy caching is good at deciding what to recompute, because it waits until a value is needed.
+These are different tasks, and we can combine these approaches to get the best of both worlds.
+That's what we'll tackle next, with push-pull caching.
+
+
+=== Push-Pull Caching
