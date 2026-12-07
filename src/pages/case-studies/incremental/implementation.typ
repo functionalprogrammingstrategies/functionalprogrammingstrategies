@@ -524,3 +524,92 @@ That's what we'll tackle next, with push-pull caching.
 
 
 === Push-Pull Caching
+
+In push-pull caching we'll take the best of lazy and eager caching to implement that does a minimal amount of work.
+Lazy caching only recomputes caches when values are needed; that is, when `get` is called. Furthermore, lazy caching does not suffer from glitches.
+However, it's approach to checking the validity of caches is inefficient.
+Eager caching is efficient at finding nodes that need to be updated, but eagerly recomputing caches is both inefficient and leads to glitches.
+The core insight is to separate cache invalidation from updating the caches.
+We will eagerly invalidate caches and lazily recompute them.
+This gives us an efficient algorithm that is free of glitches.
+
+The code is a simple adaptation of eager caching.
+We start by renaming the `recompute` method on `Listener` to `invalidate`,
+to represent that we now use this method to invalidate caches, not recompute them.
+
+```scala mdoc:silent:reset
+trait Listener:
+  def invalidate(): Unit
+```
+
+The logic for subscription and updates is the same, except `Derived` now holds a boolean flag indicating if its cached value is invalid, and sets that flag when the `Listener` is invoked.
+
+The other change is to `get`. It now checks the flag, and if the value is invalid is recomputes in the same manner as lazy caching.
+
+```scala mdoc:silent
+trait Signal[A]:
+  self =>
+
+  /** Invalidated when this signal's value may have changed. */
+  private var listeners: List[Listener] = List.empty
+
+  private def subscribe(listener: Listener): Unit =
+    listeners = listeners :+ listener
+
+  protected def invalidateListeners(): Unit =
+    listeners.foreach(_.invalidate())
+
+  def get: A
+
+  def map[B](f: A => B): Signal[B] =
+    val signal = Derived(() => f(self.get))
+    self.subscribe(signal)
+    signal
+
+  def product[B](that: Signal[B]): Signal[(A, B)] =
+    val signal = Derived(() => (self.get, that.get))
+    self.subscribe(signal)
+    that.subscribe(signal)
+    signal
+
+/** A signal computed from other signals. */
+class Derived[A](compute: () => A) extends Signal[A], Listener:
+  private var value: A = uninitialized
+  // Starts dirty, as the value has never been computed
+  private var dirty: Boolean = true
+
+  def get: A =
+    if dirty then
+      value = compute()
+      dirty = false
+    value
+
+  def invalidate(): Unit =
+    // If already dirty, everything downstream is already dirty (the
+    // invariant) so we can stop here
+    if !dirty then
+      dirty = true
+      invalidateListeners()
+
+class State[A](initialValue: A) extends Signal[A]:
+  private var value: A = initialValue
+
+  def get: A = value
+
+  def set(newValue: A): Unit =
+    value = newValue
+    invalidateListeners()
+
+  def update(f: A => A): Unit =
+    set(f(value))
+
+object Signal:
+  def apply[A](value: A): State[A] =
+    State(value)
+```
+
+Still to do:
+
+- performance comparison
+- general discussion: no glitches; this (or a variation) is what is used in practice; saw that we could create this as a combination of lazy and eager, and both are straightforward applications of techniques we've already explored.
+- downsides: Additional memory to store the dirty bits, and no "free" operations: both `get` and updates require a traversal.
