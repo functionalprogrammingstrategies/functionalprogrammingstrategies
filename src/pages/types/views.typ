@@ -2,13 +2,16 @@
 == Sets and Constraints <sec:types:views>
 
 What is a type?
-Here we'll address this question from the programmer's perspective,
-but I want to note that there is a subfield within mathematics and philosophy known as type theory.
-There are some references in the conclusions if you want to follow that direction.
+One way to answer this takes us in the direction of theory.
+We'll instead address it from a practitioner's perspective,
+though there are some references in @sec:types:conclusions if the theoretical side interests you.
 
-The most common view is that types define a set of values.
+A common view, amongst practitioners, is that a type defines a set of values.
 For example, an `Int` in Scala is 32-bits,
-and as such defines a set of 4,294,967,296 possible values.
+and so defines a set of 4,294,967,296 possible values.
+This view is focused on representation,
+as it describes the elements of the type.
+
 When we define a type by enumerating all the possible values of that type,
 we are working with an extensional definition.
 This is a natural approach to take,
