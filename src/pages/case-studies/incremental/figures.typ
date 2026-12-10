@@ -277,3 +277,41 @@
     )),
   ))
 }
+
+// Dynamic dependencies: view = settingsOpen.flatMap(open => if open then
+// settings else main), where settings = layout.map(...). Closing the settings
+// moves view's dependency from settings to main. Single letter labels, as the
+// full names don't fit in a node; the caption gives the full names.
+#let dynamic-switch = {
+  let g(states, edges) = diagram(
+    spacing: (1.6em, 2.2em),
+    sig((0, 0), "o", source: true, state: states.at("o", default: "clean")),
+    sig((1, 0), "l", source: true, state: states.at("l", default: "clean")),
+    sig((2, 0), "m", source: true, state: states.at("m", default: "clean")),
+    sig((1, 1), "s", state: states.at("s", default: "clean")),
+    sig((1, 2), "v", state: states.at("v", default: "clean")),
+    ..(("o", "v"), ("l", "s"), ("s", "v"), ("m", "v")).map(((f, t)) => dep(
+      f,
+      t,
+      kind: edges.at(f + t, default: "plain"),
+    )),
+  )
+
+  frame(stack(
+    spacing: 1em,
+    grid(
+      columns: (1fr, 1fr),
+      column-gutter: 0.5em,
+      panel[(1) The settings are open, so `v` depends on `s`][
+        #g((m: "unused"), (mv: "unused"))
+      ],
+      panel[(2) After `o.set(false)` and `v.get`, `v` depends on `m`][
+        #g((s: "unused", l: "unused"), (sv: "unused", ls: "unused"))
+      ],
+    ),
+    align(center, legend(
+      ("clean", [in the graph]),
+      ("unused", [not a dependency of `v`]),
+    )),
+  ))
+}
