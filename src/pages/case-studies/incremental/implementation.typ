@@ -525,28 +525,43 @@ That's what we'll tackle next, with push-pull caching.
 
 === Push-Pull Caching
 
-In push-pull caching we'll take the best of lazy and eager caching to implement that does a minimal amount of work.
+In push-pull caching we'll take the best of lazy and eager caching to create an implementation that avoids the wasted work of both.
 Lazy caching only recomputes caches when values are needed; that is, when `get` is called. Furthermore, lazy caching does not suffer from glitches.
-However, it's approach to checking the validity of caches is inefficient.
+However, its approach to checking the validity of caches is inefficient.
 Eager caching is efficient at finding nodes that need to be updated, but eagerly recomputing caches is both inefficient and leads to glitches.
 The core insight is to separate cache invalidation from updating the caches.
 We will eagerly invalidate caches and lazily recompute them.
 This gives us an efficient algorithm that is free of glitches.
+@fig:incremental:push-pull shows how it works.
+Calling `set` marks everything downstream as *dirty*, meaning its cached value may be out of date, but doesn't recompute anything.
+Calling `get` then recomputes only the dirty signals it needs.
+Notice that `e` is still dirty at the end, because nobody has asked for its value.
+
+#figure(
+  figures.push-pull,
+  caption: [Push-pull caching. `a.set(10)` marks signals as dirty, and `d.get` recomputes only those that `d` needs.],
+) <fig:incremental:push-pull>
 
 The code is a simple adaptation of eager caching.
 We start by renaming the `recompute` method on `Listener` to `invalidate`,
 to represent that we now use this method to invalidate caches, not recompute them.
 
-```scala mdoc:silent:reset
+```scala mdoc:reset:silent
 trait Listener:
+  /** Called when an upstream signal may have changed. */
   def invalidate(): Unit
 ```
 
-The logic for subscription and updates is the same, except `Derived` now holds a boolean flag indicating if its cached value is invalid, and sets that flag when the `Listener` is invoked.
+The logic for subscription and updates is the same, except `Derived` now holds a boolean flag, `dirty`, indicating if its cached value is invalid, and sets that flag when the `Listener` is invoked.
 
-The other change is to `get`. It now checks the flag, and if the value is invalid is recomputes in the same manner as lazy caching.
+The other change is to `get`.
+It now checks the flag.
+If the signal is clean it returns the cached value immediately.
+If it is dirty it recomputes the value, which calls `get` on the signals upstream.
 
 ```scala mdoc:silent
+import scala.compiletime.uninitialized
+
 trait Signal[A]:
   self =>
 
@@ -608,8 +623,92 @@ object Signal:
     State(value)
 ```
 
-Still to do:
+`invalidate` stops when it reaches a signal that is already dirty.
+This is safe because of an invariant: everything downstream of a dirty signal is also dirty.
+Signals start dirty, and a signal only becomes clean by computing its value, which first calls `get` on everything immediately upstream.
+So a clean signal never has a dirty signal upstream of it.
 
-- performance comparison
-- general discussion: no glitches; this (or a variation) is what is used in practice; saw that we could create this as a combination of lazy and eager, and both are straightforward applications of techniques we've already explored.
-- downsides: Additional memory to store the dirty bits, and no "free" operations: both `get` and updates require a traversal.
+We can now see why there are no glitches.
+Nothing is recomputed until `set` has finished marking signals as dirty, so there is no danger of mistaking an old value for a new one.
+When we do recompute, `get` brings a signal's inputs up to date before computing the signal itself.
+This is exactly the topological order we discussed for eager caching, but we didn't have to implement it.
+It falls out of the recursive calls to `get`.
+
+Let's check this with the example that caused a glitch in eager caching.
+
+```scala mdoc:silent
+var inputs = List.empty[(Int, Int)]
+
+val a = Signal(1)
+val b = a.map(v => v + 1)
+val c = a.map(v => v * 2)
+val d = b.product(c).map { (l, r) =>
+  inputs = inputs :+ (l, r)
+  l + r
+}
+```
+
+Signals are no longer computed when they are created, so we call `get` both before and after changing `a`.
+
+```scala mdoc
+d.get
+a.set(5)
+d.get
+inputs
+```
+
+The glitch, `(6, 2)`, has gone, and `d` is computed only once for each value of `a`.
+
+How about the amount of work?
+Here's our usual diamond.
+
+```scala mdoc:silent
+var count = 0
+
+val x = Signal(1)
+val y = x.map { v =>
+  count += 1
+  v + 1
+}
+val z = y.product(y).map { (l, r) =>
+  count += 1
+  l + r
+}
+```
+
+We'll call `get` twice, then change `x` and call `get` again.
+
+```scala mdoc
+z.get
+count
+z.get
+count
+
+x.set(2)
+count
+z.get
+count
+```
+
+We do 2 units of work for the first `get`, none for the second, none for `set`, and 2 for the final `get`.
+This is better than eager caching, but exactly the same as lazy caching.
+So what have we gained?
+
+Our count only measures recomputation, and lazy caching already avoided unnecessary recomputation.
+What it didn't avoid was checking.
+In lazy caching every `get` walks the entire upstream graph, even if nothing has changed.
+In push-pull caching, calling `get` on a clean signal checks a single flag.
+We have also, finally, dealt with chains of diamonds.
+However many paths lead to a signal, it is marked dirty once and recomputed at most once, so the work is no longer exponential.
+
+There are still costs.
+Unlike lazy caching, `set` must walk downstream to mark signals as dirty.
+Unlike eager caching, the first `get` after a change must recompute values.
+The dirty flag itself takes very little memory, but we still have the listeners from eager caching, and with them the problem that signals are never released.
+We also assume that everything happens on a single thread.
+If one thread could call `set` while another was in the middle of `get`, we could mark a signal as clean when its value was already out of date.
+
+Despite these costs, variations of push-pull caching are widely used in practice (for example, in the JavaScript signals proposal discussed in @sec:case-study:incremental:conclusions).
+It might look like a clever algorithm if we met it fully formed, but we arrived at it in small steps.
+Lazy caching came from adding a cache to our pull-based implementation, and eager caching is its dual.
+Push-pull caching comes from noticing that each does one task well, and separating those tasks.
