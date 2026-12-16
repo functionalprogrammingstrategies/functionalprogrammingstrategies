@@ -182,6 +182,7 @@
 #include  "case-studies/incremental/design.typ"
 #include  "case-studies/incremental/implementation.typ"
 #include  "case-studies/incremental/dynamic.typ"
+#include  "case-studies/incremental/effects.typ"
 #include  "case-studies/incremental/direct.typ"
 #include  "case-studies/incremental/conclusions.typ"
 

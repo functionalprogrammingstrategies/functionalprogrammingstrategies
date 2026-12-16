@@ -705,4 +705,5 @@ and the combinators are how we tell the library what our signals depend on.
 If each call to `get` could record itself as a dependency,
 we wouldn't need to declare anything.
 We could call `get` wherever we liked, and not need the combinators at all.
-That's the subject of the next section.
+We'll get there, but first we'll look at a different problem:
+how to make something happen when a signal changes.
