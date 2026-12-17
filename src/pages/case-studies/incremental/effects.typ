@@ -157,7 +157,6 @@ object Signal:
 We'll create an effect with a method on `Signal` called `foreach`.
 In Scala `foreach` is the conventional name for a method that runs a function for its side effects,
 which is exactly what an effect does.
-`foreach` returns an `Effect`, which we can `dispose` of when we no longer want it to run.
 
 ```scala
 def foreach(f: A => Unit): Effect =
@@ -168,6 +167,9 @@ An `Effect` is a `Listener`.
 It subscribes to its signal and runs once when it is created,
 so we immediately see the current value.
 The simplest implementation then runs the action whenever it is invalidated.
+We've also added a method `dispose`, which removes the effect from the graph.
+Effects imply, well, effects: interactions with the outside world.
+Just as we need a way to start those interactions---creating an effect---we need a way to end them.
 
 ```scala
 class Effect(signal: Signal[?], action: () => Unit) extends Listener:
@@ -255,6 +257,11 @@ By then all the dirty flags are updated,
 so every effect sees consistent values.
 An effect that is already in the queue doesn't add itself again,
 so an effect runs at most once per change however many paths lead to it.
+
+We're familiar with the idea of staging; that is, dividing our program into different times.
+It's one of the core ideas in the interpreter strategy, where we divide the program into two parts:
+constructing descriptions and executing those descriptions in the interpreter.
+Here we are dividing the interpreter itself into two stages: graph invalidation and running effects.
 
 ```scala mdoc:reset:invisible
 import scala.collection.mutable
@@ -449,7 +456,7 @@ class Effect(signal: Signal[?], action: () => Unit) extends Listener:
       signal.unsubscribe(this)
 ```
 
-Being queued stops an effect being queued twice.
+The queued state stops an effect being queued twice.
 An effect is idle while its action runs,
 so if the action changes something the effect depends on it is queued again.
 A disposed effect may still be in the queue,
@@ -516,7 +523,7 @@ pages
 
 One change leads to one redraw and no glitches.
 
-We called the method `batch` because a block can make any number of changes.
+We called the constructor method `batch` because a block can make any number of changes.
 All the `set` calls an effect makes are grouped this way,
 as effects only run once the running effect has finished.
 Code outside effects, such as an event handler, can group changes by calling `batch` itself.
