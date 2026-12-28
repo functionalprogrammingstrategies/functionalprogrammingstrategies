@@ -8,7 +8,7 @@ The user interface should be redrawn whenever it changes.
 How can we arrange this?
 We could poll `get` in a loop,
 but this would be extremely wasteful as almost every call would find nothing has changed.
-What we want is something like a signal, except it runs whenever its dependencies change.
+What we want is something like a signal, except it runs whenever its dependencies change instead of waiting until it is read.
 This is an *effect*.
 
 Effects are the eager counterpart to lazy signals.
@@ -163,13 +163,16 @@ def foreach(f: A => Unit): Effect =
   Effect(self, () => f(self.get))
 ```
 
-An `Effect` is a `Listener`.
+Notice that `foreach` returns an `Effect`, not `Unit`.
+An `Effect` is not a `Signal` and so it represents a sink in the dependency graph,
+on which no further nodes can depend.
+An `Effect`, however, is a `Listener`.
 It subscribes to its signal and runs once when it is created,
 so we immediately see the current value.
 The simplest implementation then runs the action whenever it is invalidated.
 We've also added a method `dispose`, which removes the effect from the graph.
 Effects imply, well, effects: interactions with the outside world.
-Just as we need a way to start those interactions---creating an effect---we need a way to end them.
+Just as we need a way to start those interactions---creating an effect---we need a way to stop them.
 
 ```scala
 class Effect(signal: Signal[?], action: () => Unit) extends Listener:
@@ -431,6 +434,8 @@ queued, waiting for its turn;
 or disposed, never to run again.
 
 ```scala
+import scala.collection.mutable
+
 enum Status:
   case Idle, Queued, Disposed
 
@@ -454,6 +459,8 @@ class Effect(signal: Signal[?], action: () => Unit) extends Listener:
     if status != Status.Disposed then
       status = Status.Disposed
       signal.unsubscribe(this)
+object Effect:
+  private val pending: mutable.Queue[Effect] = mutable.Queue.empty
 ```
 
 The queued state stops an effect being queued twice.
@@ -572,7 +579,7 @@ Everything downstream has been released, and can be garbage collected once our p
 
 This puts the problem we were left with at the end of @sec:case-study:incremental:dynamic in a new light.
 There we found that a signal only the user reads is never released.
-In a program with effects, the long-lived readers are usually effects, not calls to `get`.
+In a system with effects, the long-lived readers are usually effects, not calls to `get`.
 A user interface is a collection of effects that draw signals on the screen.
 Effects have an explicit lifetime, ending with `dispose`,
 so when we no longer need part of the interface we can release everything it used.
@@ -607,8 +614,8 @@ headers
 
 The value didn't change, but we drew the header again.
 When several effects are queued, the order they run in is observable too,
-and we have promised nothing about it.
-A program that relies on one effect running before another is relying on an accident of our implementation.
+and we make no promises about this order.
+A program that relies on one effect running before another is relying on an accident of the implementation.
 
 Notice what an effect actually records: a sequence of values over time.
 That is a stream, and we've arrived back at reactive programming.
@@ -623,6 +630,9 @@ At the edges we have effects, where the timing of changes matters, and where we 
 One last detail.
 The queue is global, shared by every effect in our program.
 This is common in real systems, and fine while we have a single thread.
-We'll see a way to avoid global state in the next section,
-which removes the need for the combinators,
+
+We have one problem left from @sec:case-study:incremental:dynamic:
+calling `get` inside `map` still gives a signal that goes stale.
+In the next section we'll fix it by letting each computation record what it reads.
+This removes the need for the combinators,
 and turns our signals into something very close to the signals found in modern JavaScript frameworks.
