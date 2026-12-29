@@ -146,9 +146,13 @@ What used to be a stale signal at runtime is now an error at compile time.
 When we really do want to read a signal without depending on it,
 including when we read from outside any signal,
 we use `peek`.
+(Where would we want to use `peek`?
+Consider an event handler.
+The action taken in the handler might depend on the value of a signal but it shouldn't be a tracking read because we can't rerun the event handler at arbitrary points in time.)
 
-The second is that we aren't giving up anything with this change.
-We gave up a fixed structure when we added `flatMap` in @sec:case-study:incremental:dynamic,
+The second is that we aren't giving up anything meaningful with this change.
+We gave up a fixed structure when we added `flatMap` in @sec:case-study:incremental:dynamic;
+direct style simply extends this to every signal.
 This is a concrete example of the difference between applicative and monad:
 an applicative's structure is fixed in advance,
 while a monad's structure depends on the values it computes.
